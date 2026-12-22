@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light" />
+  <meta name="description" content="Enerjinin tanımı, zamanla değişimi, uzaydaki dağılımı ve taşınımı; etkileşimli mekanik, elektromanyetik ve foton–madde simülasyonları." />
   <title>Enerji — değişim, taşınım ve alanlar</title>
   <style>
     :root{
@@ -38,6 +39,7 @@
     .hero-grid{grid-template-columns:1.2fr .8fr;margin-top:34px}
     .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
     .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .hero-grid>*,.grid-2>*,.grid-3>*{min-width:0}
     .card{
       background:linear-gradient(180deg,color-mix(in srgb,var(--panel) 94%,white 6%),var(--panel));
       border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)
@@ -67,8 +69,8 @@
     }
     .sim-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;padding:18px 18px 0}
     .sim-body{padding:18px}
-    .controls{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:12px;margin-bottom:14px}
-    label.control{font-size:.8rem;color:var(--muted);display:grid;gap:6px}
+    .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px;margin-bottom:14px}
+    .control{font-size:.8rem;color:var(--muted);display:grid;gap:6px;align-content:start}
     input[type="range"]{width:100%;accent-color:var(--accent)}
     button{
       border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;
@@ -76,7 +78,8 @@
     }
     button:hover{border-color:var(--accent)}
     canvas{width:100%;display:block;border:1px solid var(--line);border-radius:14px;background:#ffffff}
-    .readouts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .readouts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+    .note{margin:10px 0 0;font-size:.85rem;color:var(--warn)}
     .pill{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:6px 10px;font-size:.85rem}
     .callout{border-left:3px solid var(--accent);padding:12px 14px;background:var(--panel2);border-radius:0 12px 12px 0}
     .flow{
@@ -92,15 +95,15 @@
     .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:8px}
     .dot{display:inline-block;width:9px;height:9px;border-radius:999px;margin-right:5px;background:currentColor}
     @media(max-width:850px){
-      .hero-grid,.grid-2,.grid-3{grid-template-columns:1fr}
+      .hero-grid,.grid-2,.grid-3{grid-template-columns:minmax(0,1fr)}
       .kpis{grid-template-columns:repeat(2,1fr)}
-      .controls{grid-template-columns:repeat(2,minmax(0,1fr))}
       .flow{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg)}
       nav strong{margin-right:0}
     }
     @media(max-width:520px){
       .wrap{width:min(100% - 20px,1180px)}
-      .kpis,.controls{grid-template-columns:1fr}
+      .kpis{grid-template-columns:1fr}
+      th,td{padding:10px 6px;overflow-wrap:break-word}
       .hero{padding-top:48px}
       .card,.sim-body{padding:14px}
     }
@@ -144,7 +147,7 @@
             <div class="kpi"><b>J</b><span>Enerji birimi: joule</span></div>
             <div class="kpi"><b>W = J/s</b><span>Güç: enerji değişim hızı</span></div>
             <div class="kpi"><b>J/m³</b><span>Enerji yoğunluğu</span></div>
-            <div class="kpi"><b>W/m²</b><span>Enerji akısı</span></div>
+            <div class="kpi"><b>W/m²</b><span>Enerji akısı: birim alandan birim zamanda geçen enerji</span></div>
           </div>
         </div>
         <div class="card">
@@ -221,8 +224,9 @@
         <div class="card soft">
           <h3>Kütle de enerji midir?</h3>
           <p class="tiny">
-            E = mc², duran bir sistemin kütlesinin enerji içeriğiyle ilişkisini verir. Kimyasal ve nükleer süreçlerde
-            sistemin toplam enerjisindeki değişim, çok küçük de olsa kütle değişimiyle birlikte ele alınabilir.
+            E = mc², duran bir sistemin kütlesinin enerji içeriğiyle ilişkisini verir. Dışarı enerji veren
+            bir sistemin kütlesi de azalır: bu oran kimyasal tepkimelerde yaklaşık 10⁻¹⁰ düzeyindedir ve pratikte ölçülemez,
+            nükleer tepkimelerde ise yaklaşık %0,1–1'e ulaşır.
           </p>
         </div>
       </div>
@@ -251,7 +255,7 @@
         <h2>“İş yapabilme yeteneği” yararlı ama eksik bir tanımdır</h2>
         <p class="muted">
           Giriş düzeyinde bu ifade sezgiseldir; daha genel bakışta enerji, fiziksel durumun skaler bir özelliğidir ve
-          zaman-öteleme simetrisiyle ilişkilidir. Enerjinin değeri seçilen sistem sınırına ve referans sıfırına bağlı olabilir;
+          zaman-öteleme simetrisiyle ilişkilidir. Enerjinin değeri seçilen sistem sınırına, gözlem çerçevesine ve referans sıfırına bağlı olabilir;
           ölçülebilir olan çoğu durumda enerji farkları ve enerji aktarımıdır.
         </p>
       </div>
@@ -259,7 +263,7 @@
         <div class="card soft">
           <h3>Kinetik</h3>
           <div class="formula">K = ½mv²</div>
-          <p class="tiny">Newton mekaniğinde bir cismin hareketiyle ilişkili enerji.</p>
+          <p class="tiny">Newton mekaniğinde bir cismin hareketiyle ilişkili enerji. Hız gözlemciye göre ölçüldüğü için K de gözlem çerçevesine bağlıdır.</p>
         </div>
         <div class="card soft">
           <h3>Potansiyel</h3>
@@ -279,7 +283,7 @@
     <div class="wrap">
       <div class="section-head">
         <div class="eyebrow">02 · Zamana göre değişim</div>
-        <h2>Enerjinin zamana göre türevi güçtür</h2>
+        <h2>Enerjinin zamana göre türevi net güçtür</h2>
         <p class="muted">
           Bir sistemin enerjisi değişiyorsa net güç sıfır değildir. Enerji sabitken bile sistemin içindeki enerji biçimleri
           birbirine dönüşebilir.
@@ -309,16 +313,17 @@
             <label class="control">Başlangıç enerjisi <span id="e0Out">100 J</span>
               <input id="e0" type="range" min="0" max="300" value="100" />
             </label>
-            <label class="control">Zaman ölçeği
-              <button id="balanceReset">Sıfırla</button>
-            </label>
+            <div class="control">Zaman
+              <button id="balanceReset" type="button">Baştan başlat</button>
+            </div>
           </div>
-          <canvas id="balanceCanvas" width="820" height="270" aria-label="Enerji zaman grafiği"></canvas>
+          <canvas id="balanceCanvas" width="820" height="270" role="img" aria-label="Enerji zaman grafiği"></canvas>
           <div class="readouts">
             <span class="pill">P<sub>net</sub>: <b id="pnetRead">35 W</b></span>
             <span class="pill">E: <b id="ebalRead">100 J</b></span>
-            <span class="pill">t: <b id="tbalRead">0.0 s</b></span>
+            <span class="pill">t: <b id="tbalRead">0,0 s</b></span>
           </div>
+          <p class="note" id="balNote" hidden>Depo boşaldı: çıkan güç artık giren güçten büyük olamaz, bu yüzden net güç sıfırdır.</p>
         </div>
       </div>
     </div>
@@ -341,11 +346,15 @@
           <table>
             <thead><tr><th>Gösterim</th><th>Örnek</th><th>Ne anlatır?</th></tr></thead>
             <tbody>
-              <tr><td>1B</td><td>U(x)</td><td>Bir çizgi boyunca enerji manzarası.</td></tr>
-              <tr><td>2B</td><td>U(x,y)</td><td>Bir düzlemde eş-enerji bölgeleri ve gradyan.</td></tr>
-              <tr><td>3B</td><td>u(x,y,z)</td><td>Hacim içinde enerji yoğunluğu; toplam için hacim integrali gerekir.</td></tr>
+              <tr><td>1B</td><td>U(x)</td><td>Parçacık x konumundayken potansiyel enerjisi (J).</td></tr>
+              <tr><td>2B</td><td>U(x,y)</td><td>Düzlemdeki her konum için potansiyel enerji (J); eş potansiyel eğrileri ve gradyan.</td></tr>
+              <tr><td>3B</td><td>u(x,y,z)</td><td>Uzayda depolanan enerjinin yoğunluğu (J/m³); toplam için hacim integrali gerekir.</td></tr>
             </tbody>
           </table>
+          <div class="callout" style="margin-top:12px">
+            Büyük <b>U</b> ile küçük <b>u</b> farklı şeylerdir. U(x,y), parçacık o noktada <i>olsaydı</i> sistemin sahip olacağı
+            potansiyel enerjidir; o noktada depolanmış enerji değildir ve alan üzerinden integrali toplam enerjiyi vermez.
+          </div>
           <div class="formula" style="margin-top:12px">E<sub>V</sub>(t) = ∫<sub>V</sub> u(r,t) dV</div>
           <p class="tiny">
             Not: Enerji yoğunluğunun gradyanı tek başına genel bir “enerji kuvveti” değildir.
@@ -354,25 +363,25 @@
         </div>
         <div class="card">
           <h3>2B potansiyel enerji haritası</h3>
-          <p class="tiny">Harita, 3B bir U(x,y,z) potansiyelinin seçilen z=z₀ kesitidir. Parçacık bu düzleme kısıtlıdır; haritaya tıklayarak taşı. Ok, düzlem içindeki konservatif kuvveti gösterir: F = −∇U.</p>
+          <p class="tiny">Harita, 3B bir U(x,y,z) potansiyelinin seçilen z=z₀ kesitidir. Birim kütleli parçacık bu düzlemde hareket eder; haritaya tıklayarak taşı. Çizgiler eş potansiyel eğrileridir (aralık ΔU = 2). Ok, düzlem içindeki kuvveti gösterir: F = −∇U; her zaman bu eğrilere diktir. Harita kenarları esnek duvardır. Birimler boyutsuzdur.</p>
           <div class="controls">
-            <label class="control">Merkez sertliği <span id="landKOut">1.0</span>
+            <label class="control">Merkez sertliği <span id="landKOut">1,0</span>
               <input id="landK" type="range" min="0.2" max="2.2" value="1" step="0.1" />
             </label>
-            <label class="control">Dalgalılık <span id="landAOut">0.8</span>
+            <label class="control">Dalgalılık <span id="landAOut">0,8</span>
               <input id="landA" type="range" min="0" max="1.8" value="0.8" step="0.1" />
             </label>
-            <label class="control">z kesiti <span id="landZOut">0.0</span>
+            <label class="control">z kesiti <span id="landZOut">0,0</span>
               <input id="landZ" type="range" min="-3" max="3" value="0" step="0.1" />
             </label>
-            <label class="control">Başlangıç hızı <span id="landVOut">1.2</span>
+            <label class="control">Başlangıç hızı (+y) <span id="landVOut">1,2</span>
               <input id="landV" type="range" min="0" max="2.5" value="1.2" step="0.1" />
             </label>
-            <label class="control">Durum
-              <button id="landPause">Duraklat</button>
-            </label>
+            <div class="control">Hareket
+              <button id="landPause" type="button">Duraklat</button>
+            </div>
           </div>
-          <canvas id="landCanvas" width="620" height="420" aria-label="İki boyutlu potansiyel enerji haritası"></canvas>
+          <canvas id="landCanvas" width="620" height="420" role="img" aria-label="İki boyutlu potansiyel enerji haritası"></canvas>
           <div class="readouts">
             <span class="pill">U: <b id="uRead">0</b></span>
             <span class="pill">K: <b id="kRead">0</b></span>
@@ -387,12 +396,12 @@
     <div class="wrap">
       <div class="section-head">
         <div class="eyebrow">04 · Yerel korunum ve taşınım</div>
-        <h2>Bir bölgede enerji değişiyorsa ya sınırdan akı vardır ya da yerel kaynak/alıcı vardır</h2>
+        <h2>Bir bölgede enerji değişiyorsa sınırdan net akı, yerel kaynak/alıcı veya ikisi birden vardır</h2>
       </div>
       <div class="card">
         <div class="formula big-formula">∂u/∂t + ∇·J<sub>E</sub> = s</div>
         <p class="muted">
-          Burada <b>u</b> enerji yoğunluğu, <b>J<sub>E</sub></b> enerji akı vektörü ve <b>s</b> yerel kaynak terimidir.
+          Burada <b>u</b> enerji yoğunluğu, <b>J<sub>E</sub></b> enerji akı vektörü ve <b>s</b> yerel kaynak terimidir (birim hacme birim zamanda eklenen enerji, W/m³; alıcı için negatif).
           Bu denklem farklı fizik alanlarında farklı özel biçimler alır.
         </p>
         <div class="flow">
@@ -418,7 +427,7 @@
         <h2>Konservatif kuvvetler enerjiyi K ↔ U arasında dönüştürür</h2>
         <p class="muted">
           Yalnızca zamandan bağımsız konservatif kuvvetler etkiliyorsa mekanik enerji K+U sabittir.
-          Sürtünme gibi süreçlerde mekanik enerji azalabilir; bu enerji yok olmaz, çoğunlukla iç enerjiye/ısıya dönüşür.
+          Sürtünme gibi süreçlerde mekanik enerji azalabilir; bu enerji yok olmaz, çoğunlukla cisimlerin ve çevrenin iç (ısıl) enerjisine dönüşür.
         </p>
       </div>
       <div class="sim">
@@ -427,33 +436,33 @@
             <h3>Yay–kütle–sönüm simülasyonu</h3>
             <p class="tiny">m x″ = −kx − bv. Sönümün kaybettiği mekanik enerji, “ısıl” hesaba eklenir.</p>
           </div>
-          <button id="oscPause">Duraklat</button>
+          <button id="oscPause" type="button">Duraklat</button>
         </div>
         <div class="sim-body">
           <div class="controls">
-            <label class="control">Kütle m <span id="mOut">1.0 kg</span>
+            <label class="control">Kütle m <span id="mOut">1,0 kg</span>
               <input id="mass" type="range" min="0.4" max="3" value="1" step="0.1" />
             </label>
             <label class="control">Yay sabiti k <span id="springOut">8 N/m</span>
               <input id="spring" type="range" min="2" max="20" value="8" step="1" />
             </label>
-            <label class="control">Sönüm b <span id="dampOut">0.35 N·s/m</span>
+            <label class="control">Sönüm b <span id="dampOut">0,35 N·s/m</span>
               <input id="damp" type="range" min="0" max="2" value="0.35" step="0.05" />
             </label>
-            <label class="control">Başlangıç genliği <span id="ampOut">1.6 m</span>
+            <label class="control">Başlangıç genliği <span id="ampOut">1,6 m</span>
               <input id="amp" type="range" min="0.4" max="2.4" value="1.6" step="0.1" />
             </label>
           </div>
           <div class="grid-2">
-            <canvas id="oscCanvas" width="720" height="300" aria-label="Yay kütle simülasyonu"></canvas>
-            <canvas id="energyCanvas" width="720" height="300" aria-label="Mekanik ve ısıl enerji grafiği"></canvas>
+            <canvas id="oscCanvas" width="720" height="300" role="img" aria-label="Yay kütle simülasyonu"></canvas>
+            <canvas id="energyCanvas" width="720" height="300" role="img" aria-label="Mekanik ve ısıl enerji grafiği"></canvas>
           </div>
           <div class="readouts">
             <span class="pill">Kinetik: <b id="oscK">0 J</b></span>
             <span class="pill">Potansiyel: <b id="oscU">0 J</b></span>
             <span class="pill">Isıl: <b id="oscQ">0 J</b></span>
             <span class="pill">Toplam: <b id="oscE">0 J</b></span>
-            <button id="oscReset">Yeniden başlat</button>
+            <button id="oscReset" type="button">Yeniden başlat</button>
           </div>
         </div>
       </div>
@@ -494,22 +503,24 @@
         <div class="card">
           <h3>Vakumda düzlem EM dalga</h3>
           <div class="controls">
-            <label class="control">E₀ <span id="eAmpOut">10 V/m</span>
-              <input id="eAmp" type="range" min="1" max="50" value="10" step="1" />
+            <label class="control">E₀ <span id="eAmpOut">30 V/m</span>
+              <input id="eAmp" type="range" min="1" max="50" value="30" step="1" />
             </label>
-            <label class="control">Gösterim frekansı <span id="freqOut">1.0×</span>
+            <label class="control">Gösterim frekansı <span id="freqOut">1,0×</span>
               <input id="freq" type="range" min="0.4" max="2.5" value="1" step="0.1" />
             </label>
           </div>
-          <canvas id="emCanvas" width="720" height="350" aria-label="Elektromanyetik dalga ve enerji akısı"></canvas>
+          <canvas id="emCanvas" width="720" height="400" role="img" aria-label="Elektromanyetik dalga ve enerji akısı"></canvas>
           <div class="readouts">
             <span class="pill">B₀: <b id="bAmpRead"></b></span>
             <span class="pill">⟨u⟩: <b id="uAvgRead"></b></span>
             <span class="pill">⟨S⟩: <b id="sAvgRead"></b></span>
+            <span class="pill">Dalga boyu: <b id="lambdaRead"></b></span>
           </div>
           <p class="tiny">
-            Grafik fazı eğitim amacıyla yavaşlatılmıştır; sayısal B₀, ortalama enerji yoğunluğu ve ortalama şiddet
-            vakumdaki fiziksel bağıntılardan hesaplanır.
+            Dalga eğitim amacıyla yavaşlatılmıştır. Frekansı artırınca dalga hızlanmaz, dalga boyu kısalır: c = λν sabittir.
+            E₀ iki katına çıkınca B₀ da iki katına, ⟨u⟩ ve ⟨S⟩ dört katına çıkar. Sayısal değerler vakum bağıntılarından
+            hesaplanır: B₀ = E₀/c, ⟨u⟩ = ½ε₀E₀², ⟨S⟩ = c⟨u⟩.
           </p>
         </div>
       </div>
@@ -561,9 +572,9 @@
             Yeterince enerjik bir foton, momentum korunumu için bir çekirdek veya elektron gibi üçüncü bir katılımcının
             bulunduğu ortamda <b>e⁻ + e⁺</b> çiftine dönüşebilir.
           </p>
-          <div class="formula">E<sub>γ,min</sub> = 2m<sub>e</sub>c² = 1.022 MeV</div>
+          <div class="formula">E<sub>γ,min</sub> ≈ 2m<sub>e</sub>c² = 1,022 MeV</div>
           <p class="tiny">
-            1.022 MeV yalnızca kinematik eşiktir; süreç eşikte hemen baskın olmaz. Olasılığı daha yüksek enerjilerde artar
+            1,022 MeV, geri tepmesi ihmal edilebilen bir çekirdeğin alanındaki kinematik eşiktir (elektron alanında 4m<sub>e</sub>c² = 2,044 MeV); süreç eşikte hemen baskın olmaz. Olasılığı daha yüksek enerjilerde artar
             ve yüksek Z malzemelerde daha güçlü hale gelir.
           </p>
         </div>
@@ -575,12 +586,12 @@
           <table>
             <thead><tr><th>Yaklaşık foton enerjisi</th><th>Öne çıkan süreçler</th></tr></thead>
             <tbody>
-              <tr><td>meV–0.1 eV</td><td>Dönme, titreşim ve katılarda fonon uyarımları.</td></tr>
-              <tr><td>~0.1–10 eV</td><td>Moleküler titreşimler ve elektronik uyarılmalar; görünür ışık çoğu maddede iyonlaştırıcı değildir.</td></tr>
+              <tr><td>~10⁻⁵–0,1 eV</td><td>Moleküler dönme (mikrodalga–uzak kızılötesi), düşük enerjili titreşimler ve katılarda fonon uyarımları.</td></tr>
+              <tr><td>~0,1–10 eV</td><td>Moleküler titreşimler ve elektronik uyarılmalar; görünür ışık çoğu maddede iyonlaştırıcı değildir.</td></tr>
               <tr><td>birkaç–onlarca eV ve üzeri</td><td>Bağlanma enerjisi aşılırsa fotoiyonizasyon başlayabilir.</td></tr>
               <tr><td>keV–yüzlerce keV</td><td>Fotoelektrik soğurma, Rayleigh (koherent) saçılması ve Compton birlikte bulunabilir.</td></tr>
-              <tr><td>~0.1–birkaç MeV</td><td>Compton çoğu düşük/orta Z ortamda önemli; 1.022 MeV'den sonra çift oluşumu mümkün.</td></tr>
-              <tr><td>2.044 MeV ve üzeri</td><td>Bir elektronun alanında “triplet” çift üretimi de kinematik olarak mümkün olur.</td></tr>
+              <tr><td>~0,1–birkaç MeV</td><td>Compton çoğu düşük/orta Z ortamda önemli; 1,022 MeV'den sonra çift oluşumu mümkün.</td></tr>
+              <tr><td>2,044 MeV ve üzeri</td><td>Bir elektronun alanında “triplet” çift üretimi de kinematik olarak mümkün olur.</td></tr>
               <tr><td>birkaç MeV ve üzeri</td><td>Çift oluşumunun önemi artar; bazı çekirdeklerde fotonükleer etkileşimler de açılabilir.</td></tr>
               <tr><td>~10–30 MeV</td><td>Birçok çekirdekte güçlü fotonükleer soğurma bölgeleri görülebilir.</td></tr>
             </tbody>
@@ -590,12 +601,13 @@
         <div class="card">
           <h3>“Mümkün” ile “baskın” aynı şey değildir</h3>
           <p>
-            Örneğin çift oluşumu <b>1.022 MeV</b>'de mümkün hale gelir; fakat o enerjide mutlaka en olası etkileşim değildir.
+            Örneğin çift oluşumu <b>1,022 MeV</b>'de mümkün hale gelir; fakat o enerjide mutlaka en olası etkileşim değildir.
             Benzer biçimde fotoelektrik olay için de tek bir “fotoelektrik enerji aralığı” yoktur.
           </p>
           <div class="callout">
             Genel eğilim: <b>yüksek Z</b> fotoelektrik soğurmayı ve çift oluşumunu güçlendirir;
-            Compton saçılması ise elektronlarla etkileşim olduğu için Z'ye daha farklı ve daha zayıf biçimde bağlıdır.
+            Compton saçılması ise Z'ye daha zayıf bağlıdır. Atom başına tesir kesiti kabaca fotoelektrikte Z⁴–Z⁵, çift oluşumunda Z²,
+            Compton'da Z ile artar.
           </div>
           <p class="tiny">
             Bu nedenle gerçek bir malzeme için etkileşim olasılıkları değerlendirilirken enerjiye bağlı tesir kesitleri
@@ -614,15 +626,15 @@
           <label class="control">Foton enerjisi <span id="photonEnergyOut">100 keV</span>
             <input id="photonEnergy" type="range" min="0" max="8" value="5" step="0.01" />
           </label>
-          <label class="control">Bağlanma enerjisi E<sub>b</sub> <span id="bindingOut">1.00 keV</span>
+          <label class="control"><span>Bağlanma enerjisi E<sub>b</sub></span> <span id="bindingOut">1,00 keV</span>
             <input id="bindingEnergy" type="range" min="0" max="5" value="3" step="0.01" />
           </label>
-          <label class="control">Compton açısı θ <span id="comptonAngleOut">90°</span>
+          <label class="control">Foton saçılma açısı θ <span id="comptonAngleOut">90°</span>
             <input id="comptonAngle" type="range" min="0" max="180" value="90" step="1" />
           </label>
-          <label class="control">Dalga boyu
+          <div class="control">Dalga boyu
             <span id="wavelengthOut">—</span>
-          </label>
+          </div>
         </div>
         <div class="readouts">
           <span class="pill">Fotoelektrik: <b id="photoStatus">—</b></span>
@@ -630,11 +642,15 @@
           <span class="pill">Compton E′: <b id="comptonERead">—</b></span>
           <span class="pill">Elektrona aktarılan: <b id="comptonTransferRead">—</b></span>
           <span class="pill">Çift oluşumu: <b id="pairStatus">—</b></span>
-          <span class="pill">1.022 MeV üstü enerji: <b id="pairExcessRead">—</b></span>
+          <span class="pill">1,022 MeV üstü enerji: <b id="pairExcessRead">—</b></span>
         </div>
+        <p class="note" id="comptonNote" hidden>
+          Elektrona aktarılan enerji E<sub>b</sub>'yi aşmıyor. Compton formülü serbest ve durgun elektron içindir; bu kadar bağlı bir
+          elektron için sonuç geçerli sayılmaz, koherent (Rayleigh) saçılma öne çıkar.
+        </p>
         <div class="callout" style="margin-top:12px">
-          Compton saçılmasında 0° için foton hemen hemen enerji kaybetmeden devam eder; 180° geri saçılmada enerji aktarımı en büyüktür.
-          Çift oluşumunda ise 1.022 MeV'nin üzerindeki enerji, geri tepme dahil olmak üzere parçacıkların kinetik enerjisine gidebilir.
+          Compton saçılmasında 0° için foton enerji kaybetmez (E′ = E); 180° geri saçılmada enerji aktarımı en büyüktür.
+          Çift oluşumunda ise 1,022 MeV'nin üzerindeki enerji, geri tepme dahil olmak üzere parçacıkların kinetik enerjisine gidebilir.
         </div>
       </div>
     </div>
@@ -651,7 +667,7 @@
         <div class="card soft"><h3>2. Isı geçişi</h3><p class="tiny">Sıcaklık farkı nedeniyle iletim, taşınım veya radyasyonla enerji aktarılabilir.</p></div>
         <div class="card soft"><h3>3. Elektromanyetik akı</h3><p class="tiny">Poynting akısı bir sınırdan geçerek alan enerjisini taşıyabilir.</p></div>
         <div class="card soft"><h3>4. Madde akışı</h3><p class="tiny">Açık sistemlerde içeri giren/çıkan madde kendi enerjisini de taşır.</p></div>
-        <div class="card soft"><h3>5. Zamana bağlı parametreler</h3><p class="tiny">Yay sabitini, alanı, potansiyeli veya sınırı dışarıdan değiştirmek enerji alışverişidir.</p></div>
+        <div class="card soft"><h3>5. Zamana bağlı parametreler</h3><p class="tiny">Yay sabitini, alanı, potansiyeli veya sınırı dışarıdan değiştirmek sisteme iş yapabilir veya sistemden iş alabilir.</p></div>
         <div class="card soft"><h3>6. İç dönüşümler</h3><p class="tiny">Kimyasal → ısıl, potansiyel → kinetik gibi dönüşümler toplamı değiştirmeden dağılımı değiştirebilir.</p></div>
       </div>
       <div class="card" style="margin-top:16px">
@@ -659,7 +675,7 @@
         <p>
           “Enerji azaldı” dediğinde önce hangi enerjiyi kastettiğini sor:
           <b>mekanik enerji mi, alan enerjisi mi, sistemin toplam enerjisi mi?</b>
-          Sürtünmeli bir düzende mekanik enerji azalırken sistem+çevre toplam enerjisi yine korunabilir.
+          Sürtünmeli bir düzende mekanik enerji azalırken sistem+çevre toplam enerjisi korunur.
         </p>
       </div>
     </div>
@@ -668,7 +684,8 @@
 
 <footer>
   <div class="wrap">
-    Bu sayfa Newton mekaniği, klasik elektromanyetizma ve yerel enerji korunumu çerçevesinde hazırlanmıştır.
+    Bu sayfa Newton mekaniği, klasik elektromanyetizma ve yerel enerji korunumu çerçevesinde hazırlanmıştır; foton–madde
+    bölümü foton kavramını ve göreli kinematiği kullanır.
     Simülasyonlar kavramsal eğitim amaçlıdır; sayısal integrasyon nedeniyle çok küçük hesap hataları oluşabilir.
   </div>
 </footer>
@@ -676,20 +693,30 @@
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
-  const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  const DPR = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+  // Sayfanın açık temasıyla okunabilir kontrastta grafik renkleri
+  const COL = {text:'#102235',muted:'#5e7388',axis:'#9db2c4',blue:'#006fa8',green:'#1b8d53',amber:'#a96500',red:'#bd3150'};
+
+  // Türkçe ondalık virgülü ve gerçek eksi işareti
+  const num = (x,d=2) => {
+    const s=x.toFixed(d);
+    return (Number(s)===0 ? s.replace('-','') : s).replace('-','−').replace('.',',');
+  };
+  const sup = (n) => String(n).replace(/[-0-9]/g,ch=>'⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(ch)]);
+  const sci = (x,d=2) => {const [m,e]=x.toExponential(d).split('e');return m.replace('.',',')+'×10'+sup(Number(e));};
+  const sig = (x,n=3) => num(x,Math.max(0,n-1-Math.floor(Math.log10(Math.abs(x)||1))));
 
   function prep(canvas){
-    const rect = canvas.getBoundingClientRect();
-    const w = Math.max(300, Math.round(rect.width * DPR));
-    const h = Math.max(180, Math.round((canvas.height / canvas.width) * rect.width * DPR));
-    if(canvas.width !== w || canvas.height !== h){ canvas.width=w; canvas.height=h; }
-    const c = canvas.getContext('2d');
-    c.setTransform(DPR,0,0,DPR,0,0);
-    return {c,w:w/DPR,h:h/DPR};
+    const dpr=Math.max(1,Math.min(2,window.devicePixelRatio||1));
+    if(!canvas._ratio) canvas._ratio=canvas.height/canvas.width;
+    const w=Math.max(1,canvas.clientWidth), h=Math.max(190,Math.round(canvas._ratio*w));
+    const W=Math.round(w*dpr), H=Math.round(h*dpr);
+    if(canvas.width!==W || canvas.height!==H){canvas.width=W;canvas.height=H;canvas.style.height=(h+2)+'px';}
+    const c=canvas.getContext('2d');
+    c.setTransform(dpr,0,0,dpr,0,0);
+    return {c,w,h,dpr};
   }
   function grid(c,w,h,step=50){
-    c.strokeStyle='rgba(120,160,190,.12)'; c.lineWidth=1;
+    c.strokeStyle='rgba(120,160,190,.16)';c.lineWidth=1;
     for(let x=0;x<w;x+=step){c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke()}
     for(let y=0;y<h;y+=step){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke()}
   }
@@ -702,11 +729,40 @@
   function text(c,s,x,y,color,size=12,align='left'){
     c.fillStyle=color;c.font=size+'px system-ui';c.textAlign=align;c.fillText(s,x,y);
   }
+  function legend(c,items,x,y){
+    items.forEach(([s,color])=>{text(c,s,x,y,color,12);x+=c.measureText(s).width+14});
+  }
+  function niceStep(range,n){
+    const raw=range/n,p=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/p;
+    return (f<=1?1:f<=2?2:f<=5?5:10)*p;
+  }
+  // Zaman–enerji ekseni: birimli bölmeleri çizer, veri → piksel dönüşümünü döndürür
+  function axes(c,w,h,t0,span,yMax){
+    const L=52,R=w-12,T=30,B=h-26;
+    const X=t=>L+(t-t0)/span*(R-L), Y=v=>B-v/yMax*(B-T);
+    c.lineWidth=1;
+    const sy=niceStep(yMax,4);
+    for(let v=0;v<=yMax*1.0001;v+=sy){
+      c.strokeStyle=v===0?COL.axis:'rgba(120,160,190,.25)';
+      c.beginPath();c.moveTo(L,Y(v));c.lineTo(R,Y(v));c.stroke();
+      text(c,num(v,sy<1?1:0)+' J',L-6,Y(v)+4,COL.muted,11,'right');
+    }
+    const st=niceStep(span,w<420?4:8);
+    for(let t=Math.ceil(t0/st)*st;t<=t0+span+1e-9;t+=st){
+      c.strokeStyle='rgba(120,160,190,.25)';
+      c.beginPath();c.moveTo(X(t),T);c.lineTo(X(t),B);c.stroke();
+      if(X(t)<R-14) text(c,num(t,0),X(t),B+16,COL.muted,11,'center');
+    }
+    text(c,'t (s)',R,B+16,COL.muted,11,'right');
+    return {X,Y};
+  }
+  const elapsed=(o,now)=>{const dt=Math.max(0,Math.min(.1,(now-o.last)/1000));o.last=now;return dt;};
 
-  // 1) ENERGY BALANCE
-  const bal = {t:0,E:100,last:performance.now(),hist:[]};
-  function resetBal(){ bal.t=0;bal.E=+$('e0').value;bal.hist=[];bal.last=performance.now(); }
-  ['pin','pout','e0'].forEach(id => $(id).addEventListener('input', () => {
+  // 1) ENERJİ BİLANÇOSU
+  const BAL_WINDOW=16;
+  const bal={t:0,E:100,last:0,hist:[]};
+  function resetBal(){bal.t=0;bal.E=+$('e0').value;bal.hist=[[0,bal.E]];}
+  ['pin','pout','e0'].forEach(id=>$(id).addEventListener('input',()=>{
     $('pinOut').textContent=$('pin').value+' W';
     $('poutOut').textContent=$('pout').value+' W';
     $('e0Out').textContent=$('e0').value+' J';
@@ -716,237 +772,281 @@
   resetBal();
 
   function drawBalance(now){
-    const dt=Math.min(.04,(now-bal.last)/1000);bal.last=now;
-    const requestedPn=+$('pin').value-(+$('pout').value);
-    const pn=(bal.E<=0 && requestedPn<0) ? 0 : requestedPn;
-    bal.E=Math.max(0,bal.E+pn*dt);bal.t+=dt;
-    if(!bal.hist.length || bal.t-bal.hist[bal.hist.length-1][0]>.08) bal.hist.push([bal.t,bal.E]);
-    if(bal.hist.length>220) bal.hist.shift();
+    const dt=elapsed(bal,now);
+    const wanted=+$('pin').value-(+$('pout').value);
+    bal.E=Math.max(0,bal.E+wanted*dt);bal.t+=dt;
+    // Depo boşken sistemden, girenden fazla güç çekilemez
+    const empty=bal.E<=0 && wanted<0, pn=empty?0:wanted;
+    if(bal.t-bal.hist[bal.hist.length-1][0]>.05) bal.hist.push([bal.t,bal.E]);
+    while(bal.hist.length>2 && bal.hist[1][0]<bal.t-BAL_WINDOW) bal.hist.shift();
 
-    const {c,w,h}=prep($('balanceCanvas'));c.clearRect(0,0,w,h);grid(c,w,h,50);
-    const maxE=Math.max(100,...bal.hist.map(p=>p[1]))*1.12;
-    const t0=bal.hist.length?bal.hist[0][0]:0, span=Math.max(8,bal.t-t0);
-    const pts=bal.hist.map(p=>[(p[0]-t0)/span*(w-50)+35,h-28-p[1]/maxE*(h-45)]);
-    line(c,pts,'#57c7ff',3);
-    text(c,'Enerji E(t)',12,18,'#b9cce0',12);
-    text(c,maxE.toFixed(0)+' J',w-8,18,'#b9cce0',11,'right');
-    $('pnetRead').textContent=pn.toFixed(0)+' W';
-    $('ebalRead').textContent=bal.E.toFixed(1)+' J';
-    $('tbalRead').textContent=bal.t.toFixed(1)+' s';
+    const {c,w,h}=prep($('balanceCanvas'));c.clearRect(0,0,w,h);
+    const pts=[...bal.hist,[bal.t,bal.E]];
+    const t0=Math.max(0,bal.t-BAL_WINDOW);
+    const {X,Y}=axes(c,w,h,t0,BAL_WINDOW,Math.max(100,...pts.map(p=>p[1]))*1.12);
+    line(c,pts.map(p=>[X(Math.max(t0,p[0])),Y(p[1])]),COL.blue,3);
+    text(c,'Enerji E(t)',12,18,COL.text,12);
+    $('pnetRead').textContent=num(pn,0)+' W';
+    $('ebalRead').textContent=num(bal.E,1)+' J';
+    $('tbalRead').textContent=num(bal.t,1)+' s';
+    $('balNote').hidden=!empty;
   }
 
-  // 2) 2D ENERGY LANDSCAPE
-  const land={x:2.1,y:.8,vx:0,vy:1.2,paused:false,last:performance.now(),E0:0};
-  const landBg=document.createElement('canvas');
-  landBg.width=220; landBg.height=150;
-  const landBgCtx=landBg.getContext('2d');
-  let landBgKey='';
-  function pot(x,y){
-    const k=+$('landK').value,A=+$('landA').value,z=+$('landZ').value;
-    return .5*k*(x*x+y*y+.6*z*z)+A*(Math.sin(1.35*x)*Math.cos(1.15*y)*Math.cos(.8*z)+1);
+  // 2) 2B POTANSİYEL ENERJİ HARİTASI (birim kütle, boyutsuz birimler)
+  // Dikey aralık [−4, 4]; yatay aralık tuval oranından gelir, böylece iki eksenin ölçeği eşittir.
+  const LAND_Y=4, CONTOUR=2;
+  const land={x:2.1,y:.8,vx:0,vy:0,paused:false,last:0,E0:0,hx:5.9};
+  const par={k:1,A:.8,z:0,cz:1};
+  const landBg=document.createElement('canvas'), landBgCtx=landBg.getContext('2d');
+  let landBgKey='', landRange=[0,1];
+  const pot=(x,y)=>.5*par.k*(x*x+y*y+.6*par.z*par.z)+par.A*(Math.sin(1.35*x)*Math.cos(1.15*y)*par.cz+1);
+  const force=(x,y)=>[
+    -par.k*x-par.A*1.35*Math.cos(1.35*x)*Math.cos(1.15*y)*par.cz,
+    -par.k*y+par.A*1.15*Math.sin(1.35*x)*Math.sin(1.15*y)*par.cz
+  ];
+  function releaseLand(){
+    par.k=+$('landK').value;par.A=+$('landA').value;par.z=+$('landZ').value;par.cz=Math.cos(.8*par.z);
+    const v=+$('landV').value;land.vx=0;land.vy=v;land.E0=.5*v*v+pot(land.x,land.y);
   }
-  function grad(x,y){
-    const k=+$('landK').value,A=+$('landA').value,z=+$('landZ').value,cz=Math.cos(.8*z);
-    return [
-      k*x+A*1.35*Math.cos(1.35*x)*Math.cos(1.15*y)*cz,
-      k*y-A*1.15*Math.sin(1.35*x)*Math.sin(1.15*y)*cz
-    ];
-  }
-  function resetLandVelocity(){
-    const v=+$('landV').value; land.vx=0;land.vy=v;land.E0=.5*v*v+pot(land.x,land.y);
-  }
-  resetLandVelocity();
-  ['landK','landA','landZ','landV'].forEach(id => $(id).addEventListener('input',()=>{
-    $('landKOut').textContent=(+$('landK').value).toFixed(1);
-    $('landAOut').textContent=(+$('landA').value).toFixed(1);
-    $('landZOut').textContent=(+$('landZ').value).toFixed(1);
-    $('landVOut').textContent=(+$('landV').value).toFixed(1);
-    resetLandVelocity();
+  releaseLand();
+  ['landK','landA','landZ','landV'].forEach(id=>$(id).addEventListener('input',()=>{
+    $(id+'Out').textContent=num(+$(id).value,1);
+    releaseLand();
   }));
   $('landPause').onclick=()=>{land.paused=!land.paused;$('landPause').textContent=land.paused?'Sürdür':'Duraklat'};
-
   $('landCanvas').addEventListener('pointerdown',(ev)=>{
     const r=$('landCanvas').getBoundingClientRect();
-    land.x=((ev.clientX-r.left)/r.width)*8-4;
-    land.y=4-((ev.clientY-r.top)/r.height)*8;
-    resetLandVelocity();
+    land.x=((ev.clientX-r.left)/r.width*2-1)*land.hx;
+    land.y=(1-(ev.clientY-r.top)/r.height*2)*LAND_Y;
+    releaseLand();
   });
 
-  function drawLand(now){
-    const canvas=$('landCanvas'); const {c,w,h}=prep(canvas);
-    const dt=Math.min(.02,(now-land.last)/1000);land.last=now;
-    if(!land.paused){
-      // velocity-Verlet, unit mass
-      let g=grad(land.x,land.y), ax=-g[0], ay=-g[1];
-      land.x += land.vx*dt + .5*ax*dt*dt; land.y += land.vy*dt + .5*ay*dt*dt;
-      const g2=grad(land.x,land.y), ax2=-g2[0], ay2=-g2[1];
-      land.vx += .5*(ax+ax2)*dt; land.vy += .5*(ay+ay2)*dt;
-      if(Math.abs(land.x)>4.2 || Math.abs(land.y)>4.2){land.x=2.1;land.y=.8;resetLandVelocity()}
+  function stepLand(dt){
+    // hız-Verlet
+    const [ax,ay]=force(land.x,land.y);
+    land.x+=land.vx*dt+.5*ax*dt*dt;land.y+=land.vy*dt+.5*ay*dt*dt;
+    const [bx,by]=force(land.x,land.y);
+    land.vx+=.5*(ax+bx)*dt;land.vy+=.5*(ay+by)*dt;
+    // Harita kenarı esnek duvardır: hız yansır, toplam enerji değişmez
+    let hit=false;
+    if(Math.abs(land.x)>land.hx){land.x=Math.sign(land.x)*land.hx;land.vx=-Math.sign(land.x)*Math.abs(land.vx);hit=true}
+    if(Math.abs(land.y)>LAND_Y){land.y=Math.sign(land.y)*LAND_Y;land.vy=-Math.sign(land.y)*Math.abs(land.vy);hit=true}
+    if(hit){
+      const v=Math.hypot(land.vx,land.vy),want=Math.sqrt(Math.max(0,2*(land.E0-pot(land.x,land.y))));
+      if(v>0){land.vx*=want/v;land.vy*=want/v}
     }
-    const bgKey=$('landK').value+'|'+$('landA').value+'|'+$('landZ').value;
-    if(bgKey!==landBgKey){
-      landBgKey=bgKey;
-      const img=landBgCtx.createImageData(landBg.width,landBg.height);
-      let p=0;
-      for(let py=0;py<landBg.height;py++){
-        const y=4-py/landBg.height*8;
-        for(let px=0;px<landBg.width;px++){
-          const x=px/landBg.width*8-4, v=pot(x,y), q=Math.max(0,Math.min(1,v/24));
-          const r=20+Math.floor(160*q), g=40+Math.floor(120*(1-q)), b=90+Math.floor(130*(1-q));
-          img.data[p++]=r;img.data[p++]=g;img.data[p++]=b;img.data[p++]=255;
-        }
+  }
+  function paintLandBg(W,H,hx){
+    landBg.width=W;landBg.height=H;
+    const sx=new Float64Array(W),x2=new Float64Array(W),V=new Float32Array(W*H);
+    for(let i=0;i<W;i++){const x=((i+.5)/W*2-1)*hx;sx[i]=Math.sin(1.35*x);x2[i]=x*x}
+    let lo=Infinity,hi=-Infinity;
+    for(let j=0;j<H;j++){
+      const y=(1-(j+.5)/H*2)*LAND_Y,cy=Math.cos(1.15*y)*par.cz,base=y*y+.6*par.z*par.z;
+      for(let i=0;i<W;i++){
+        const v=.5*par.k*(x2[i]+base)+par.A*(sx[i]*cy+1);
+        V[j*W+i]=v;if(v<lo)lo=v;if(v>hi)hi=v;
       }
-      landBgCtx.putImageData(img,0,0);
     }
-    c.imageSmoothingEnabled=true;
+    const img=landBgCtx.createImageData(W,H),d=img.data;
+    for(let j=0,n=0;j<H;j++)for(let i=0;i<W;i++,n++){
+      const v=V[n],q=(v-lo)/(hi-lo||1),lv=Math.floor(v/CONTOUR);
+      const edge=(i+1<W&&Math.floor(V[n+1]/CONTOUR)!==lv)||(j+1<H&&Math.floor(V[n+W]/CONTOUR)!==lv);
+      const f=edge?.72:1;
+      d[4*n]=(14+196*q)*f;d[4*n+1]=(72+160*q)*f;d[4*n+2]=(112+132*q)*f;d[4*n+3]=255;
+    }
+    landBgCtx.putImageData(img,0,0);landRange=[lo,hi];
+  }
+  function drawLand(now){
+    const {c,w,h}=prep($('landCanvas'));
+    land.hx=LAND_Y*w/h;
+    land.x=Math.max(-land.hx,Math.min(land.hx,land.x));
+    const dtAll=elapsed(land,now);
+    if(!land.paused){const n=Math.max(1,Math.ceil(dtAll*480));for(let i=0;i<n;i++) stepLand(dtAll/n)}
+    const key=[par.k,par.A,par.z,w,h].join('|');
+    if(key!==landBgKey){landBgKey=key;paintLandBg(Math.round(w),h,land.hx)}
     c.drawImage(landBg,0,0,w,h);
-    c.strokeStyle='rgba(255,255,255,.12)';
-    for(let i=1;i<8;i++){const x=i*w/8;c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke()}
-    for(let i=1;i<8;i++){const y=i*h/8;c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke()}
-    const sx=(land.x+4)/8*w, sy=(4-land.y)/8*h;
-    const g=grad(land.x,land.y), fx=-g[0],fy=-g[1], scale=18;
-    c.strokeStyle='#ffffff';c.fillStyle='#ffffff';c.lineWidth=2;
-    c.beginPath();c.moveTo(sx,sy);c.lineTo(sx+fx*scale,sy-fy*scale);c.stroke();
-    const ang=Math.atan2(-fy*scale,fx*scale), ex=sx+fx*scale,ey=sy-fy*scale;
-    c.beginPath();c.moveTo(ex,ey);c.lineTo(ex-8*Math.cos(ang-.5),ey-8*Math.sin(ang-.5));c.lineTo(ex-8*Math.cos(ang+.5),ey-8*Math.sin(ang+.5));c.fill();
-    c.fillStyle='#ffd166';c.beginPath();c.arc(sx,sy,8,0,Math.PI*2);c.fill();
+
+    const px=h/(2*LAND_Y), sx=w/2+land.x*px, sy=h/2-land.y*px;
+    const [fx,fy]=force(land.x,land.y), len=Math.hypot(fx,fy)*14;
+    if(len>3){
+      const ang=Math.atan2(-fy,fx),ex=sx+len*Math.cos(ang),ey=sy+len*Math.sin(ang),hd=Math.min(9,len*.6);
+      [[COL.text,5],['#ffffff',2.2]].forEach(([color,lw])=>{
+        c.strokeStyle=color;c.lineWidth=lw;c.lineCap='round';c.lineJoin='round';
+        c.beginPath();c.moveTo(sx,sy);c.lineTo(ex,ey);
+        c.moveTo(ex-hd*Math.cos(ang-.5),ey-hd*Math.sin(ang-.5));c.lineTo(ex,ey);c.lineTo(ex-hd*Math.cos(ang+.5),ey-hd*Math.sin(ang+.5));c.stroke();
+      });
+      c.lineCap='butt';c.lineJoin='miter';
+    }
+    c.fillStyle='#ffd166';c.strokeStyle=COL.text;c.lineWidth=1.5;c.beginPath();c.arc(sx,sy,8,0,Math.PI*2);c.fill();c.stroke();
+
+    // Renk ölçeği
+    c.fillStyle='rgba(255,255,255,.9)';c.fillRect(10,10,150,36);
+    const lg=c.createLinearGradient(18,0,152,0);lg.addColorStop(0,'rgb(14,72,112)');lg.addColorStop(1,'rgb(210,232,244)');
+    c.fillStyle=lg;c.fillRect(18,16,134,8);
+    text(c,'U='+num(landRange[0],1),18,39,COL.text,11);text(c,num(landRange[1],1),152,39,COL.text,11,'right');
+
     const U=pot(land.x,land.y),K=.5*(land.vx*land.vx+land.vy*land.vy);
-    $('uRead').textContent=U.toFixed(2);
-    $('kRead').textContent=K.toFixed(2);
-    $('etRead').textContent=(U+K).toFixed(2);
+    $('uRead').textContent=num(U);$('kRead').textContent=num(K);$('etRead').textContent=num(U+K);
   }
 
-  // 3) OSCILLATOR
-  const osc={x:1.6,v:0,q:0,last:performance.now(),hist:[],paused:false};
-  function resetOsc(){
-    osc.x=+$('amp').value;osc.v=0;osc.q=0;osc.hist=[];osc.last=performance.now();
-  }
-  ['mass','spring','damp','amp'].forEach(id => $(id).addEventListener('input',()=>{
-    $('mOut').textContent=(+$('mass').value).toFixed(1)+' kg';
+  // 3) YAY–KÜTLE–SÖNÜM
+  const OSC_WINDOW=8;
+  const osc={t:0,x:1.6,v:0,q:0,last:0,hist:[],paused:false};
+  const oscK=()=>.5*(+$('mass').value)*osc.v*osc.v, oscU=()=>.5*(+$('spring').value)*osc.x*osc.x;
+  const oscSample=()=>{const K=oscK(),U=oscU();return [osc.t,K,U,osc.q,K+U+osc.q]};
+  function resetOsc(){osc.t=0;osc.x=+$('amp').value;osc.v=0;osc.q=0;osc.hist=[oscSample()];}
+  ['mass','spring','damp','amp'].forEach(id=>$(id).addEventListener('input',()=>{
+    $('mOut').textContent=num(+$('mass').value,1)+' kg';
     $('springOut').textContent=$('spring').value+' N/m';
-    $('dampOut').textContent=(+$('damp').value).toFixed(2)+' N·s/m';
-    $('ampOut').textContent=(+$('amp').value).toFixed(1)+' m';
+    $('dampOut').textContent=num(+$('damp').value,2)+' N·s/m';
+    $('ampOut').textContent=num(+$('amp').value,1)+' m';
     resetOsc();
   }));
   $('oscReset').onclick=resetOsc;
   $('oscPause').onclick=()=>{osc.paused=!osc.paused;$('oscPause').textContent=osc.paused?'Sürdür':'Duraklat'};
   resetOsc();
 
+  function stepOsc(dt,m,k,b){
+    // RK4: x' = v, v' = (−kx − bv)/m, Q' = bv²
+    const f=(x,v)=>[v,(-k*x-b*v)/m,b*v*v];
+    const {x,v}=osc;
+    const a=f(x,v),p=f(x+a[0]*dt/2,v+a[1]*dt/2),r=f(x+p[0]*dt/2,v+p[1]*dt/2),s=f(x+r[0]*dt,v+r[1]*dt);
+    const inc=i=>dt/6*(a[i]+2*p[i]+2*r[i]+s[i]);
+    osc.x+=inc(0);osc.v+=inc(1);osc.q+=inc(2);osc.t+=dt;
+  }
   function drawOsc(now){
-    const dtAll=Math.min(.03,(now-osc.last)/1000);osc.last=now;
+    const dtAll=elapsed(osc,now);
     const m=+$('mass').value,k=+$('spring').value,b=+$('damp').value;
-    if(!osc.paused){
-      const steps=4,dt=dtAll/steps;
-      for(let i=0;i<steps;i++){
-        // semi-implicit Euler: robust enough for educational animation
-        const a=(-k*osc.x-b*osc.v)/m;
-        osc.v+=a*dt;osc.x+=osc.v*dt;
-        osc.q+=b*osc.v*osc.v*dt;
-      }
+    if(!osc.paused && dtAll>0){
+      const n=Math.ceil(dtAll*240);
+      for(let i=0;i<n;i++) stepOsc(dtAll/n,m,k,b);
+      osc.hist.push(oscSample());
+      while(osc.hist.length>2 && osc.hist[1][0]<osc.t-OSC_WINDOW) osc.hist.shift();
     }
-    const K=.5*m*osc.v*osc.v,U=.5*k*osc.x*osc.x,E=K+U+osc.q;
-    osc.hist.push([K,U,osc.q,E]);if(osc.hist.length>240)osc.hist.shift();
-    $('oscK').textContent=K.toFixed(2)+' J';$('oscU').textContent=U.toFixed(2)+' J';
-    $('oscQ').textContent=osc.q.toFixed(2)+' J';$('oscE').textContent=E.toFixed(2)+' J';
+    const [,K,U,Q,E]=oscSample();
+    $('oscK').textContent=num(K)+' J';$('oscU').textContent=num(U)+' J';
+    $('oscQ').textContent=num(Q)+' J';$('oscE').textContent=num(E)+' J';
 
-    let a=prep($('oscCanvas')),c=a.c,w=a.w,h=a.h;c.clearRect(0,0,w,h);grid(c,w,h,50);
-    const wall=70, y=h/2;
-    c.fillStyle='#49657c';c.fillRect(30,45,14,h-90);
-    const px=Math.max(wall+20,Math.min(w-70,w/2+osc.x*(w/7)));
-    c.strokeStyle='#8be3a8';c.lineWidth=3;c.beginPath();c.moveTo(44,y);
-    const coils=18;for(let i=1;i<=coils;i++){const xx=44+(px-44)*i/coils,yy=y+(i===coils?0:(i%2?16:-16));c.lineTo(xx,yy)}c.stroke();
-    c.fillStyle='#57c7ff';c.fillRect(px-28,y-28,56,56);
-    text(c,'x = '+osc.x.toFixed(2)+' m',w-14,24,'#d9e9f8',12,'right');
-    text(c,'v = '+osc.v.toFixed(2)+' m/s',w-14,42,'#d9e9f8',12,'right');
+    let {c,w,h}=prep($('oscCanvas'));c.clearRect(0,0,w,h);grid(c,w,h,50);
+    const wallX=16,half=w<420?18:26,y=h/2+8,eq=w*.54;
+    // Ölçek, en büyük genlikte (2,4 m) kütle duvara veya kenara değmeyecek biçimde seçilir
+    const scale=Math.min(eq-wallX-14-half-24,w-eq-half-8)/2.4, px=eq+osc.x*scale;
+    c.fillStyle='#49657c';c.fillRect(wallX,40,14,h-64);
+    c.strokeStyle=COL.axis;c.lineWidth=1;c.setLineDash([5,5]);c.beginPath();c.moveTo(eq,46);c.lineTo(eq,h-24);c.stroke();c.setLineDash([]);
+    text(c,'denge (x = 0)',eq,h-9,COL.muted,11,'center');
+    const s0=wallX+14,s1=px-half,coils=18;
+    c.strokeStyle=COL.green;c.lineWidth=2.5;c.beginPath();c.moveTo(s0,y);
+    for(let i=1;i<=coils;i++) c.lineTo(s0+(s1-s0)*i/coils,y+(i===coils?0:(i%2?14:-14)));
+    c.stroke();
+    c.fillStyle=COL.blue;c.fillRect(px-half,y-half,2*half,2*half);
+    text(c,'m',px,y+5,'#ffffff',14,'center');
+    text(c,'x = '+num(osc.x)+' m',14,20,COL.text,12);
+    text(c,'v = '+num(osc.v)+' m/s',w-14,20,COL.text,12,'right');
 
-    a=prep($('energyCanvas'));c=a.c;w=a.w;h=a.h;c.clearRect(0,0,w,h);grid(c,w,h,50);
-    const max=Math.max(1,...osc.hist.map(v=>v[3]))*1.1;
-    const colors=['#57c7ff','#ffd166','#ff7a90','#8be3a8'];
-    for(let s=0;s<4;s++){
-      const pts=osc.hist.map((v,i)=>[i/Math.max(1,osc.hist.length-1)*(w-35)+25,h-20-v[s]/max*(h-38)]);
-      line(c,pts,colors[s],s===3?3:2);
-    }
-    text(c,'K',14,18,colors[0]);text(c,'U',38,18,colors[1]);text(c,'ısıl',62,18,colors[2]);text(c,'toplam',108,18,colors[3]);
+    ({c,w,h}=prep($('energyCanvas')));c.clearRect(0,0,w,h);
+    const t0=Math.max(0,osc.t-OSC_WINDOW);
+    const {X,Y}=axes(c,w,h,t0,OSC_WINDOW,osc.hist[0][4]*1.12);
+    const colors=[COL.blue,COL.amber,COL.red,COL.green];
+    for(let s=0;s<4;s++) line(c,osc.hist.map(p=>[X(Math.max(t0,p[0])),Y(p[s+1])]),colors[s],s===3?3:2);
+    legend(c,[['K',colors[0]],['U',colors[1]],['ısıl',colors[2]],['toplam',colors[3]]],14,18);
   }
 
-  // 4) EM WAVE
-  const eps0=8.8541878128e-12, mu0=1.25663706212e-6, c0=299792458;
-  let emPhase=0,emLast=performance.now();
+  // 4) DÜZLEM EM DALGA
+  const eps0=8.8541878128e-12,c0=299792458,E_MAX=50;
+  const em={phase:0,last:0};
   ['eAmp','freq'].forEach(id=>$(id).addEventListener('input',()=>{
     $('eAmpOut').textContent=$('eAmp').value+' V/m';
-    $('freqOut').textContent=(+$('freq').value).toFixed(1)+'×';
+    $('freqOut').textContent=num(+$('freq').value,1)+'×';
   }));
   function drawEM(now){
-    const dt=Math.min(.04,(now-emLast)/1000);emLast=now;emPhase+=dt*(+$('freq').value)*2.2;
-    const E0=+$('eAmp').value,B0=E0/c0,uAvg=.5*eps0*E0*E0,sAvg=.5*eps0*c0*E0*E0;
-    $('bAmpRead').textContent=(B0*1e9).toFixed(2)+' nT';
-    $('uAvgRead').textContent=uAvg.toExponential(2)+' J/m³';
-    $('sAvgRead').textContent=sAvg.toFixed(3)+' W/m²';
+    const f=+$('freq').value,E0=+$('eAmp').value;
+    em.phase+=elapsed(em,now)*f*2.2;
+    const uAvg=.5*eps0*E0*E0;
+    $('bAmpRead').textContent=sig(E0/c0*1e9)+' nT';
+    $('uAvgRead').textContent=sci(uAvg)+' J/m³';
+    $('sAvgRead').textContent=sig(uAvg*c0)+' W/m²';
+    $('lambdaRead').textContent=num(1/f)+'×';
     const {c,w,h}=prep($('emCanvas'));c.clearRect(0,0,w,h);grid(c,w,h,50);
-    const eBase=h*.27,bBase=h*.55,uBase=h*.92,ampE=h*.15,ampB=h*.095;
+    const rel=E0/E_MAX,eBase=h*.22,bBase=h*.52,uBase=h*.95,ampE=h*.13,ampB=h*.09,ampU=h*.17;
     const ePts=[],bPts=[],uPts=[];
-    for(let x=0;x<w;x+=2){
-      const ph=x/w*Math.PI*5-emPhase,cs=Math.cos(ph);
-      // Düzlem vakum dalgasında E ve B aynı fazdadır; burada ayrı düşey eksenlerde çiziliyor.
-      ePts.push([x,eBase-cs*ampE]);
-      bPts.push([x,bBase-cs*ampB]);
-      uPts.push([x,uBase-cs*cs*(h*.14)]);
+    for(let x=0;x<=w;x+=2){
+      // Dalga sayısı da frekansla orantılı: ω/k = c sabit kalır.
+      const cs=Math.cos(f*x/w*Math.PI*5-em.phase);
+      ePts.push([x,eBase-cs*ampE*rel]);
+      bPts.push([x,bBase-cs*ampB*rel]);
+      uPts.push([x,uBase-cs*cs*ampU*rel*rel]);
     }
-    c.strokeStyle='rgba(255,255,255,.28)';c.lineWidth=1;
+    c.strokeStyle=COL.axis;c.lineWidth=1;
     [eBase,bBase,uBase].forEach(y=>{c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke()});
-    line(c,ePts,'#57c7ff',2.4);line(c,bPts,'#ff7a90',2.2);line(c,uPts,'#ffd166',2.2);
-    text(c,'E(x,t)',12,eBase-ampE-8,'#57c7ff');
-    text(c,'B(x,t) — ölçeklenmiş, E ile aynı faz',12,bBase-ampB-8,'#ff7a90');
-    text(c,'u_EM(x,t) ∝ cos²',12,uBase-h*.14-8,'#ffd166');
-    const ay=h*.73; c.strokeStyle='#8be3a8';c.fillStyle='#8be3a8';c.lineWidth=4;c.beginPath();c.moveTo(w*.61,ay);c.lineTo(w*.86,ay);c.stroke();
-    c.beginPath();c.moveTo(w*.86,ay);c.lineTo(w*.86-12,ay-7);c.lineTo(w*.86-12,ay+7);c.fill();
-    text(c,'enerji akısı S',w*.61,ay-10,'#8be3a8');
+    line(c,ePts,COL.blue,2.4);line(c,bPts,COL.red,2.2);line(c,uPts,COL.amber,2.2);
+    text(c,'E(x,t)',12,eBase-ampE-6,COL.blue);
+    text(c,'B(x,t): E ile aynı fazda',12,bBase-ampB-5,COL.red);
+    text(c,'u(x,t) ∝ E²',12,uBase-ampU-6,COL.amber);
+    const ay=uBase-ampU-10,x1=w-14,x0=x1-Math.min(120,w*.25);
+    c.strokeStyle=COL.green;c.fillStyle=COL.green;c.lineWidth=4;c.beginPath();c.moveTo(x0,ay);c.lineTo(x1-10,ay);c.stroke();
+    c.beginPath();c.moveTo(x1,ay);c.lineTo(x1-12,ay-7);c.lineTo(x1-12,ay+7);c.fill();
+    text(c,'S yönü',x0-8,ay+4,COL.green,12,'right');
   }
 
-
-  // 5) PHOTON–MATTER INTERACTION EXPLORER
-  function fmtPhotonEnergy(eV){
-    if(eV >= 1e6) return (eV/1e6).toFixed(eV >= 1e7 ? 1 : 3)+' MeV';
-    if(eV >= 1e3) return (eV/1e3).toFixed(eV >= 1e4 ? 1 : 2)+' keV';
-    return eV.toFixed(eV >= 10 ? 1 : 2)+' eV';
+  // 5) FOTON ENERJİ TARAYICISI
+  function fmtE(eV){
+    if(eV===0) return '0 eV';
+    if(eV>=1e6) return num(eV/1e6,eV>=1e7?1:3)+' MeV';
+    if(eV>=1e3) return num(eV/1e3,eV>=1e4?1:2)+' keV';
+    if(eV>=.9995) return num(eV,eV>=10?1:2)+' eV';
+    if(eV>=1e-3) return sig(eV*1e3)+' meV';
+    return sig(eV*1e6)+' µeV';
   }
-  function fmtPhotonLength(m){
-    if(m < 1e-12) return (m*1e15).toFixed(2)+' fm';
-    if(m < 1e-9) return (m*1e12).toFixed(2)+' pm';
-    if(m < 1e-6) return (m*1e9).toFixed(2)+' nm';
-    return (m*1e6).toFixed(2)+' µm';
+  function fmtLength(m){
+    if(m<1e-12) return num(m*1e15)+' fm';
+    if(m<1e-9) return num(m*1e12)+' pm';
+    if(m<1e-6) return num(m*1e9)+' nm';
+    return num(m*1e6)+' µm';
   }
+  const MEC2=510998.95; // eV
   function updatePhotonExplorer(){
-    const E=Math.pow(10,+$('photonEnergy').value);
-    const Eb=Math.pow(10,+$('bindingEnergy').value);
-    const thetaDeg=+$('comptonAngle').value;
-    const theta=thetaDeg*Math.PI/180;
-    const mec2=511000;
-    const pairThreshold=1022000;
-    const lambda=1.239841984e-6/E;
+    const E=Math.pow(10,+$('photonEnergy').value),Eb=Math.pow(10,+$('bindingEnergy').value);
+    const deg=+$('comptonAngle').value,oneMinusCos=1-Math.cos(deg*Math.PI/180);
 
-    $('photonEnergyOut').textContent=fmtPhotonEnergy(E);
-    $('bindingOut').textContent=fmtPhotonEnergy(Eb);
-    $('comptonAngleOut').textContent=thetaDeg.toFixed(0)+'°';
-    $('wavelengthOut').textContent=fmtPhotonLength(lambda);
+    $('photonEnergyOut').textContent=fmtE(E);
+    $('bindingOut').textContent=fmtE(Eb);
+    $('comptonAngleOut').textContent=deg+'°';
+    $('photonEnergy').setAttribute('aria-valuetext',fmtE(E));
+    $('bindingEnergy').setAttribute('aria-valuetext',fmtE(Eb));
+    $('wavelengthOut').textContent=fmtLength(1.239841984e-6/E);
 
-    const photoPossible=E>=Eb;
-    $('photoStatus').textContent=photoPossible?'mümkün':'Eγ < Eb';
-    $('photoKRead').textContent=photoPossible?fmtPhotonEnergy(E-Eb):'—';
+    const photo=E>=Eb;
+    $('photoStatus').textContent=photo?'mümkün':'enerji yetersiz (Eγ < Eb)';
+    $('photoKRead').textContent=photo?fmtE(E-Eb):'—';
 
-    const Eprime=E/(1+(E/mec2)*(1-Math.cos(theta)));
-    $('comptonERead').textContent=fmtPhotonEnergy(Eprime);
-    $('comptonTransferRead').textContent=fmtPhotonEnergy(Math.max(0,E-Eprime));
+    const a=E/MEC2*oneMinusCos,transfer=E*a/(1+a);
+    $('comptonERead').textContent=fmtE(E/(1+a));
+    $('comptonTransferRead').textContent=fmtE(transfer);
+    $('comptonNote').hidden=deg===0 || transfer>Eb;
 
-    const pairPossible=E>=pairThreshold;
-    $('pairStatus').textContent=pairPossible?'mümkün':'eşik altı';
-    $('pairExcessRead').textContent=pairPossible?fmtPhotonEnergy(E-pairThreshold):'—';
+    const pair=E>=2*MEC2;
+    $('pairStatus').textContent=!pair?'eşik altı':E>=4*MEC2?'çekirdek ve elektron alanında mümkün':'çekirdek alanında mümkün';
+    $('pairExcessRead').textContent=pair?fmtE(E-2*MEC2):'—';
   }
-  ['photonEnergy','bindingEnergy','comptonAngle'].forEach(id => $(id).addEventListener('input',updatePhotonExplorer));
+  ['photonEnergy','bindingEnergy','comptonAngle'].forEach(id=>$(id).addEventListener('input',updatePhotonExplorer));
   updatePhotonExplorer();
 
+  // Simülasyonlar yalnızca ekrandayken ilerler; böylece okuyucu bölüme geldiğinde baştan başlar.
+  const sims=[
+    {el:$('balanceCanvas'),state:bal,draw:drawBalance},
+    {el:$('landCanvas'),state:land,draw:drawLand},
+    {el:$('oscCanvas').parentElement,state:osc,draw:drawOsc},
+    {el:$('emCanvas'),state:em,draw:drawEM}
+  ];
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{sims.find(s=>s.el===e.target).off=!e.isIntersecting}));
+    sims.forEach(s=>io.observe(s.el));
+  }
+  let first=true;
   function tick(now){
-    drawBalance(now);drawLand(now);drawOsc(now);drawEM(now);
+    sims.forEach(s=>{if(first) s.state.last=now;if(first||!s.off) s.draw(now);else s.state.last=now});
+    first=false;
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
