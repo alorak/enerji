@@ -13,7 +13,7 @@ Tek sayfalık, etkileşimli enerji eğitimi.
 - Elektromanyetik enerji yoğunluğu, Poynting vektörü ve Poynting teoremi
 - Foton–madde etkileşimleri: fotoelektrik olay, Compton saçılması, çift oluşumu ve enerji eşikleri
 - “Enerjiyi ne değiştirir?” özeti
-- Dört etkileşimli simülasyon:
+- Beş etkileşimli simülasyon:
   - enerji bilançosu
   - 2B potansiyel enerji manzarası
   - yay–kütle–sönüm sistemi
