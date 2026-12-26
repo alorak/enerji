@@ -651,8 +651,9 @@
       <div class="grid-2">
         <div class="card">
           <h3>Verim</h3>
-          <div class="formula big-formula">η = E<sub>yararlı</sub> / E<sub>giren</sub> = P<sub>çıkış</sub> / P<sub>giriş</sub></div>
+          <div class="formula big-formula">η = E<sub>yararlı</sub> / E<sub>giren</sub></div>
           <p>
+            Sürekli çalışan bir aygıt için aynı oran güçlerle de yazılır: η = P<sub>çıkış</sub>/P<sub>giriş</sub>.
             Birinci yasa η ≤ 1 olmasını söyler: çıkan yararlı enerji girenden fazla olamaz. Kalan kısım “kayıp” değil,
             genellikle çevreye verilen ısıdır. Art arda dönüşümlerde verimler çarpılır: η<sub>toplam</sub> = η₁·η₂·η₃…
           </p>
@@ -667,10 +668,10 @@
         <div class="card">
           <h3>Carnot hesaplayıcısı</h3>
           <div class="controls">
-            <label class="control">Sıcak kaynak T<sub>h</sub> <span id="thOut">550 °C</span>
+            <label class="control"><span>Sıcak kaynak T<sub>h</sub></span> <span id="thOut">550 °C</span>
               <input id="th" type="range" min="50" max="1400" value="550" step="10" />
             </label>
-            <label class="control">Soğuk kaynak T<sub>s</sub> <span id="tcOut">25 °C</span>
+            <label class="control"><span>Soğuk kaynak T<sub>s</sub></span> <span id="tcOut">25 °C</span>
               <input id="tc" type="range" min="-30" max="100" value="25" step="1" />
             </label>
             <label class="control">Gerçek verim / Carnot <span id="realOut">%60</span>
