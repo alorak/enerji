@@ -94,6 +94,14 @@
     .tiny{font-size:.82rem;color:var(--muted)}
     .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:8px}
     .dot{display:inline-block;width:9px;height:9px;border-radius:999px;margin-right:5px;background:currentColor}
+    .table-scroll{overflow-x:auto}
+    td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+    input[type="number"],select{
+      width:100%;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;
+      padding:8px 10px;font:inherit;font-size:.95rem
+    }
+    .conv-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:6px}
+    .conv-out .kpi b{font-size:1rem;overflow-wrap:anywhere}
     @media(max-width:850px){
       .hero-grid,.grid-2,.grid-3{grid-template-columns:minmax(0,1fr)}
       .kpis{grid-template-columns:repeat(2,1fr)}
@@ -115,11 +123,13 @@
     <nav aria-label="Bölümler">
       <strong>ENERJİ</strong>
       <a href="#felsefe">Enerji nedir?</a>
-      <a href="#tanim">Tanım</a>
+      <a href="#tanim">Tanım ve biçimler</a>
+      <a href="#birimler">Birimler</a>
       <a href="#zaman">Zaman</a>
       <a href="#uzay">Uzay</a>
       <a href="#tasinim">Taşınım</a>
       <a href="#mekanik">Mekanik</a>
+      <a href="#verim">Verim</a>
       <a href="#em">Elektromanyetik</a>
       <a href="#foton-madde">Foton–madde</a>
       <a href="#neden">Ne değiştirir?</a>
@@ -268,12 +278,144 @@
         <div class="card soft">
           <h3>Potansiyel</h3>
           <div class="formula">F = −∇U</div>
-          <p class="tiny">Konservatif kuvvetlerde konfigürasyona bağlı enerji. Sıfır noktası keyfidir.</p>
+          <p class="tiny">Konservatif kuvvetlerde konfigürasyona bağlı enerji. Sıfır noktası keyfidir. Potansiyel enerji tek bir cismin değil,
+            etkileşen cisimlerden oluşan sistemin özelliğidir (ör. Dünya + cisim).</p>
         </div>
         <div class="card soft">
           <h3>Alan enerjisi</h3>
           <div class="formula">E = ∫<sub>V</sub> u(r,t) dV</div>
           <p class="tiny">Enerji uzayda bir yoğunluk alanı olarak dağıtılabilir.</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px">
+        <div class="card">
+          <h3>Sık kullanılan potansiyel enerjiler</h3>
+          <div class="table-scroll">
+          <table>
+            <thead><tr><th>Etkileşim</th><th>U</th><th>Not</th></tr></thead>
+            <tbody>
+              <tr><td>Yüzeye yakın kütleçekim</td><td class="num">U = mgh</td><td>Yalnızca h, Dünya yarıçapının yanında küçükken geçerli; g ≈ 9,81 m/s².</td></tr>
+              <tr><td>Genel kütleçekim</td><td class="num">U = −GMm/r</td><td>Sıfır noktası r → ∞; bağlı sistemlerde U &lt; 0.</td></tr>
+              <tr><td>Yay (Hooke)</td><td class="num">U = ½kx²</td><td>x, denge konumundan uzama veya sıkışma.</td></tr>
+              <tr><td>Elektrik (Coulomb)</td><td class="num">U = q₁q₂/(4πε₀r)</td><td>Aynı işaretli yüklerde pozitif, zıt işaretlilerde negatif.</td></tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Göreli enerji</h3>
+          <div class="formula">E = γmc², &nbsp; γ = 1/√(1 − v²/c²)</div>
+          <div class="formula" style="margin-top:8px">E² = (pc)² + (mc²)², &nbsp; K = (γ − 1)mc²</div>
+          <p class="tiny">
+            v ≪ c için K ≈ ½mv² olur; Newton ifadesi bunun düşük hız yaklaşımıdır. Kütlesiz foton için E = pc.
+            Görelilikte enerji, dört-momentumun zaman bileşenidir: üç boyutlu uzayda yönü yoktur ama gözlemciye göre değişir.
+            Gözlemciden bağımsız olan, durgun kütle enerjisi mc²'dir.
+          </p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>Günlük dildeki “enerji türleri” bu temel parçalardan oluşur</h3>
+        <div class="table-scroll">
+        <table>
+          <thead><tr><th>Ad</th><th>Fiziksel olarak nedir?</th><th>Örnek dönüşüm</th></tr></thead>
+          <tbody>
+            <tr><td>İç (ısıl) enerji</td><td>Atom ve moleküllerin rastgele kinetik enerjileri ile aralarındaki potansiyel enerjiler.</td><td>Sürtünme: mekanik → iç enerji</td></tr>
+            <tr><td>Kimyasal enerji</td><td>Atomlar arası bağların elektromanyetik potansiyel enerjisi; tepkimede bağ düzeni değişince açığa çıkar veya depolanır.</td><td>Yanma, pil, besinlerin vücutta kullanılması</td></tr>
+            <tr><td>Nükleer enerji</td><td>Çekirdekteki güçlü ve elektromanyetik etkileşimlerin bağlanma enerjisi; tepkimede ortaya çıkan kütle farkıyla ölçülür.</td><td>Fisyon (≈200 MeV/çekirdek), Güneş'teki füzyon</td></tr>
+            <tr><td>Işınım enerjisi</td><td>Elektromanyetik alanın enerjisi; fotonlar olarak da ele alınır.</td><td>Güneş ışığı → fotosentez, güneş paneli</td></tr>
+            <tr><td>Elektrik enerjisi</td><td>Çoğu zaman bir “tür” değil, alanlar ve yük hareketiyle yapılan enerji <b>aktarımıdır</b>.</td><td>Şebeke → motor (mekanik) + ısı</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="callout" style="margin-top:12px">
+          <b>Isı</b> ve <b>iş</b>, sistemin “içerdiği” enerjiler değil, sınırdan enerji <b>aktarma biçimleridir</b>. Sistemin sahip olduğu,
+          iç enerjidir. Termodinamiğin birinci yasası bunu yazar: <span class="accent">ΔU = Q − W</span>
+          (Q: sisteme verilen ısı, W: sistemin dışarıya yaptığı iş).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="birimler">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">02 · Birimler ve ölçekler</div>
+        <h2>Aynı enerji, farklı alanlarda farklı birimlerle anlatılır</h2>
+        <p class="muted">
+          SI birimi joule'dür: 1 J = 1 N·m = 1 kg·m²/s². Atom fiziğinde elektronvolt, beslenmede kilokalori,
+          elektrik faturasında kilovatsaat kullanılır. Hepsi aynı büyüklüğü ölçer.
+        </p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Dönüşüm tablosu</h3>
+          <div class="table-scroll">
+          <table>
+            <thead><tr><th>Birim</th><th>Joule karşılığı</th><th>Nerede?</th></tr></thead>
+            <tbody>
+              <tr><td>1 eV (elektronvolt)</td><td class="num">1,602176634×10⁻¹⁹ J (tam)</td><td>Atom, foton, parçacık fiziği</td></tr>
+              <tr><td>1 erg</td><td class="num">10⁻⁷ J</td><td>CGS sistemi, astrofizik</td></tr>
+              <tr><td>1 cal (termokimyasal)</td><td class="num">4,184 J (tam)</td><td>Kimya</td></tr>
+              <tr><td>1 kcal = 1 “besin kalorisi”</td><td class="num">4184 J</td><td>Besin etiketleri</td></tr>
+              <tr><td>1 Wh</td><td class="num">3600 J</td><td>Batarya kapasitesi</td></tr>
+              <tr><td>1 kWh</td><td class="num">3,6×10⁶ J</td><td>Elektrik faturası</td></tr>
+              <tr><td>1 BTU</td><td class="num">≈ 1055 J</td><td>Klima ve ısıtma (ABD/İngiltere)</td></tr>
+              <tr><td>1 ton TNT eşdeğeri</td><td class="num">4,184×10⁹ J (tanım)</td><td>Patlama enerjileri</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p class="tiny">
+            Not: Uluslararası Tablo kalorisi 4,1868 J'dür; besin etiketlerindeki “Kalori” (büyük K ile) aslında kilokaloridir.
+            Güç birimleri: 1 W = 1 J/s; 1 beygir gücü (metrik, BG/PS) ≈ 735,5 W, mekanik hp ≈ 745,7 W.
+          </p>
+          <div class="callout">
+            <b>kW ile kWh karıştırılmamalı.</b> kW güç (enerji/zaman), kWh enerjidir (güç × zaman).
+            2 kW'lık bir ısıtıcı 30 dakika çalışınca 2 kW × 0,5 h = 1 kWh = 3,6 MJ enerji harcar.
+          </div>
+        </div>
+        <div class="card">
+          <h3>Birim çevirici</h3>
+          <div class="controls" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+            <label class="control">Değer
+              <input id="convVal" type="number" value="1" step="any" inputmode="decimal" />
+            </label>
+            <label class="control">Birim
+              <select id="convUnit">
+                <option value="1">J</option>
+                <option value="1e3">kJ</option>
+                <option value="1e6">MJ</option>
+                <option value="1.602176634e-19">eV</option>
+                <option value="1.602176634e-13">MeV</option>
+                <option value="4.184">cal</option>
+                <option value="4184">kcal</option>
+                <option value="3600">Wh</option>
+                <option value="3600000" selected>kWh</option>
+                <option value="1055.06">BTU</option>
+              </select>
+            </label>
+          </div>
+          <div class="conv-out" id="convOut"></div>
+          <h3 style="margin-top:18px">Enerji ölçekleri (yaklaşık)</h3>
+          <div class="table-scroll">
+          <table>
+            <tbody>
+              <tr><td>Oda sıcaklığında bir hava molekülünün ortalama öteleme kinetik enerjisi, (3/2)kT</td><td class="num">≈ 6×10⁻²¹ J ≈ 0,04 eV</td></tr>
+              <tr><td>Bir ATP molekülünün hidrolizi (standart koşullar)</td><td class="num">≈ 5×10⁻²⁰ J ≈ 0,3 eV</td></tr>
+              <tr><td>Görünür ışık fotonu</td><td class="num">≈ 3×10⁻¹⁹ J ≈ 2 eV</td></tr>
+              <tr><td>Bir U-235 çekirdeğinin fisyonu</td><td class="num">≈ 3×10⁻¹¹ J ≈ 200 MeV</td></tr>
+              <tr><td>1 kg kütleyi 1 m yükseltmek</td><td class="num">≈ 9,8 J</td></tr>
+              <tr><td>Akıllı telefon bataryası (~15 Wh)</td><td class="num">≈ 5×10⁴ J</td></tr>
+              <tr><td>Günlük besin (2000 kcal)</td><td class="num">≈ 8,4×10⁶ J</td></tr>
+              <tr><td>1 litre benzinin yanması</td><td class="num">≈ 3,2×10⁷ J</td></tr>
+              <tr><td>1 kg maddenin durgun kütle enerjisi, mc²</td><td class="num">≈ 9×10¹⁶ J</td></tr>
+              <tr><td>Dünyanın yıllık birincil enerji kullanımı (2025)</td><td class="num">≈ 6×10²⁰ J</td></tr>
+              <tr><td>Güneş'ten Dünya'ya bir yılda gelen ışınım (atmosfer üstü)</td><td class="num">≈ 5,5×10²⁴ J</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p class="tiny">1 kg benzin yaklaşık 44 MJ verir; bu, 1 kg TNT'nin (4,2 MJ) on katıdır. Patlayıcıyı farklı kılan enerjinin miktarı değil, açığa çıkma hızıdır (güç).</p>
         </div>
       </div>
     </div>
@@ -282,7 +424,7 @@
   <section id="zaman">
     <div class="wrap">
       <div class="section-head">
-        <div class="eyebrow">02 · Zamana göre değişim</div>
+        <div class="eyebrow">03 · Zamana göre değişim</div>
         <h2>Enerjinin zamana göre türevi net güçtür</h2>
         <p class="muted">
           Bir sistemin enerjisi değişiyorsa net güç sıfır değildir. Enerji sabitken bile sistemin içindeki enerji biçimleri
@@ -332,7 +474,7 @@
   <section id="uzay">
     <div class="wrap">
       <div class="section-head">
-        <div class="eyebrow">03 · 1B, 2B ve 3B</div>
+        <div class="eyebrow">04 · 1B, 2B ve 3B</div>
         <h2>Uzaydaki enerji dağılımı bir skaler alanla gösterilebilir</h2>
         <p class="muted">
           Üç boyutta enerji yoğunluğu <b>u(x,y,z,t)</b> birimi J/m³ olan skaler alandır.
@@ -363,7 +505,7 @@
         </div>
         <div class="card">
           <h3>2B potansiyel enerji haritası</h3>
-          <p class="tiny">Harita, 3B bir U(x,y,z) potansiyelinin seçilen z=z₀ kesitidir. Birim kütleli parçacık bu düzlemde hareket eder; haritaya tıklayarak taşı. Çizgiler eş potansiyel eğrileridir (aralık ΔU = 2). Ok, düzlem içindeki kuvveti gösterir: F = −∇U; her zaman bu eğrilere diktir. Harita kenarları esnek duvardır. Birimler boyutsuzdur.</p>
+          <p class="tiny">Harita, 3B bir U(x,y,z) potansiyelinin seçilen z=z₀ kesitidir. Birim kütleli parçacığın bu düzlemde tutulduğu varsayılır (z yönündeki kuvveti bir yüzey dengeler); haritaya tıklayarak taşı. Çizgiler eş potansiyel eğrileridir (aralık ΔU = 2). Ok, düzlem içindeki kuvveti gösterir: F = −∇U; her zaman bu eğrilere diktir. Harita kenarları esnek duvardır. Birimler boyutsuzdur.</p>
           <div class="controls">
             <label class="control">Merkez sertliği <span id="landKOut">1,0</span>
               <input id="landK" type="range" min="0.2" max="2.2" value="1" step="0.1" />
@@ -395,7 +537,7 @@
   <section id="tasinim">
     <div class="wrap">
       <div class="section-head">
-        <div class="eyebrow">04 · Yerel korunum ve taşınım</div>
+        <div class="eyebrow">05 · Yerel korunum ve taşınım</div>
         <h2>Bir bölgede enerji değişiyorsa sınırdan net akı, yerel kaynak/alıcı veya ikisi birden vardır</h2>
       </div>
       <div class="card">
@@ -403,6 +545,11 @@
         <p class="muted">
           Burada <b>u</b> enerji yoğunluğu, <b>J<sub>E</sub></b> enerji akı vektörü ve <b>s</b> yerel kaynak terimidir (birim hacme birim zamanda eklenen enerji, W/m³; alıcı için negatif).
           Bu denklem farklı fizik alanlarında farklı özel biçimler alır.
+        </p>
+        <div class="formula" style="margin-bottom:12px">dE<sub>V</sub>/dt = −∮<sub>∂V</sub> J<sub>E</sub>·n dA + ∫<sub>V</sub> s dV</div>
+        <p class="tiny" style="margin-top:0">
+          Aynı yasanın integral biçimi: hacimdeki enerji, yüzeyden dışarı çıkan net akı (n dışa dönük birim normal) kadar azalır,
+          kaynaklar kadar artar. Diverjans teoremi iki biçimi birbirine bağlar.
         </p>
         <div class="flow">
           <div class="node"><b>Depolanan enerji</b><br><span class="tiny">u(r,t)</span></div>
@@ -423,7 +570,7 @@
   <section id="mekanik">
     <div class="wrap">
       <div class="section-head">
-        <div class="eyebrow">05 · Klasik mekanik</div>
+        <div class="eyebrow">06 · Klasik mekanik</div>
         <h2>Konservatif kuvvetler enerjiyi K ↔ U arasında dönüştürür</h2>
         <p class="muted">
           Yalnızca zamandan bağımsız konservatif kuvvetler etkiliyorsa mekanik enerji K+U sabittir.
@@ -434,7 +581,8 @@
         <div class="sim-head">
           <div>
             <h3>Yay–kütle–sönüm simülasyonu</h3>
-            <p class="tiny">m x″ = −kx − bv. Sönümün kaybettiği mekanik enerji, “ısıl” hesaba eklenir.</p>
+            <p class="tiny">m x″ = −kx − bv. Sönümün kaybettiği mekanik enerji, “ısıl” hesaba eklenir: kayıp gücü bv²'dir.
+              Doğal açısal frekans ω₀ = √(k/m); b &lt; 2√(km) ise sistem salınarak söner, b ≥ 2√(km) ise salınmadan dengeye döner.</p>
           </div>
           <button id="oscPause" type="button">Duraklat</button>
         </div>
@@ -462,15 +610,24 @@
             <span class="pill">Potansiyel: <b id="oscU">0 J</b></span>
             <span class="pill">Isıl: <b id="oscQ">0 J</b></span>
             <span class="pill">Toplam: <b id="oscE">0 J</b></span>
+            <span class="pill">ω₀: <b id="oscW">—</b></span>
+            <span class="pill">Rejim: <b id="oscRegime">—</b></span>
             <button id="oscReset" type="button">Yeniden başlat</button>
           </div>
         </div>
       </div>
-      <div class="grid-2" style="margin-top:16px">
+      <div class="grid-3" style="margin-top:16px">
         <div class="card soft">
           <h3>İş ve güç</h3>
           <div class="formula">W = ∫ F · dr</div>
           <div class="formula" style="margin-top:8px">P = dW/dt = F · v</div>
+          <p class="tiny">Kuvvet yer değiştirmeye dikse (ör. düzgün çembersel harekette merkezcil kuvvet) iş sıfırdır.</p>
+        </div>
+        <div class="card soft">
+          <h3>İş–enerji teoremi</h3>
+          <div class="formula">W<sub>net</sub> = ΔK</div>
+          <div class="formula" style="margin-top:8px">W<sub>kons</sub> = −ΔU &nbsp;⟹&nbsp; W<sub>nk</sub> = Δ(K + U)</div>
+          <p class="tiny">Tüm kuvvetlerin toplam işi kinetik enerjideki değişime eşittir. Konservatif olmayan kuvvetlerin işi mekanik enerjiyi değiştirir.</p>
         </div>
         <div class="card soft">
           <h3>Zamana bağlı potansiyel</h3>
@@ -481,10 +638,99 @@
     </div>
   </section>
 
+  <section id="verim">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">07 · Verim ve termodinamiğin ikinci yasası</div>
+        <h2>Enerji korunur ama her biçimi aynı ölçüde işe yaramaz</h2>
+        <p class="muted">
+          Enerji korunuyorsa neden “enerji tasarrufu” yaparız? Çünkü dönüşümlerde toplam enerji aynı kalsa da enerjinin bir kısmı
+          düşük sıcaklıklı, dağınık iç enerjiye geçer ve yeniden işe çevrilmesi zorlaşır. Bunu entropi ve ikinci yasa anlatır.
+        </p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Verim</h3>
+          <div class="formula big-formula">η = E<sub>yararlı</sub> / E<sub>giren</sub> = P<sub>çıkış</sub> / P<sub>giriş</sub></div>
+          <p>
+            Birinci yasa η ≤ 1 olmasını söyler: çıkan yararlı enerji girenden fazla olamaz. Kalan kısım “kayıp” değil,
+            genellikle çevreye verilen ısıdır. Art arda dönüşümlerde verimler çarpılır: η<sub>toplam</sub> = η₁·η₂·η₃…
+          </p>
+          <h3 style="margin-top:16px">Isı makinesinin üst sınırı: Carnot</h3>
+          <div class="formula">η ≤ η<sub>C</sub> = 1 − T<sub>s</sub>/T<sub>h</sub> &nbsp; (sıcaklıklar kelvin)</div>
+          <p class="tiny">
+            Isıyı işe çeviren her makine, sıcak kaynaktan (T<sub>h</sub>) aldığı ısının bir kısmını mutlaka soğuk kaynağa (T<sub>s</sub>) atmak
+            zorundadır. Bu sınır yalnızca ısıdan iş elde eden süreçler içindir; elektrik motoru ya da su türbini gibi doğrudan
+            dönüşümler buna bağlı değildir ve %90'ın üzerine çıkabilir.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Carnot hesaplayıcısı</h3>
+          <div class="controls">
+            <label class="control">Sıcak kaynak T<sub>h</sub> <span id="thOut">550 °C</span>
+              <input id="th" type="range" min="50" max="1400" value="550" step="10" />
+            </label>
+            <label class="control">Soğuk kaynak T<sub>s</sub> <span id="tcOut">25 °C</span>
+              <input id="tc" type="range" min="-30" max="100" value="25" step="1" />
+            </label>
+            <label class="control">Gerçek verim / Carnot <span id="realOut">%60</span>
+              <input id="realFrac" type="range" min="10" max="100" value="60" step="1" />
+            </label>
+          </div>
+          <canvas id="carnotCanvas" width="720" height="250" role="img" aria-label="Isı makinesi enerji dağılımı"></canvas>
+          <div class="readouts">
+            <span class="pill">η<sub>C</sub>: <b id="etaC">—</b></span>
+            <span class="pill">Gerçek η: <b id="etaReal">—</b></span>
+            <span class="pill">100 J ısıdan iş: <b id="workRead">—</b></span>
+            <span class="pill">Soğuk kaynağa: <b id="qcRead">—</b></span>
+          </div>
+          <p class="tiny">
+            Örnek: 550 °C buhar ve 25 °C soğutma suyuyla Carnot sınırı yaklaşık %64'tür; gerçek buhar santralleri tersinmezlikler yüzünden
+            bunun ancak bir kısmına ulaşır. Sürtünme, sonlu sıcaklık farkıyla ısı geçişi ve karışma entropi üretir ve verimi düşürür.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px">
+        <div class="card">
+          <h3>Tipik verimler (yaklaşık aralıklar)</h3>
+          <div class="table-scroll">
+          <table>
+            <thead><tr><th>Dönüştürücü</th><th>Dönüşüm</th><th>η</th></tr></thead>
+            <tbody>
+              <tr><td>Büyük elektrik motoru</td><td>elektrik → mekanik</td><td class="num">%85–97</td></tr>
+              <tr><td>Su türbini</td><td>suyun mekanik enerjisi → mekanik</td><td class="num">%90'a kadar ve üzeri</td></tr>
+              <tr><td>Doğal gaz kombine çevrim santrali</td><td>kimyasal → elektrik</td><td class="num">%50–63</td></tr>
+              <tr><td>Fosil yakıtlı santral (dünya ortalaması)</td><td>kimyasal → elektrik</td><td class="num">≈ %33–39</td></tr>
+              <tr><td>Rüzgâr türbini</td><td>rüzgârın kinetik gücü → elektrik</td><td class="num">%50'ye kadar (Betz sınırı %59,3)</td></tr>
+              <tr><td>Benzinli otomobil motoru</td><td>kimyasal → mekanik</td><td class="num">≈ %20–35</td></tr>
+              <tr><td>Ticari güneş paneli</td><td>ışınım → elektrik</td><td class="num">≈ %15–23</td></tr>
+              <tr><td>İnsan kası</td><td>kimyasal → mekanik</td><td class="num">≈ %14–27</td></tr>
+              <tr><td>Fotosentez</td><td>ışınım → kimyasal</td><td class="num">≈ %0,1–2</td></tr>
+              <tr><td>Akkor ampul</td><td>elektrik → görünür ışık</td><td class="num">≈ %1–5</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p class="tiny">Değerler tasarıma, yüke ve ölçüm tanımına (ör. yakıtın alt/üst ısıl değeri) göre değişir; mertebe fikri vermek içindir.</p>
+        </div>
+        <div class="card">
+          <h3>Sık karıştırılanlar</h3>
+          <ul class="mini-list">
+            <li><b>“Enerji tüketildi.”</b> Enerji yok olmaz; kullanışlı biçimden (elektrik, kimyasal) daha az kullanışlı biçime (düşük sıcaklıklı iç enerji) dönüşür.</li>
+            <li><b>Isı pompası %300 verimli mi?</b> Hayır. Isı pompası enerji üretmez, dışarıdaki ısıyı içeri taşır. Ölçüt verim değil, performans katsayısıdır:
+              COP = Q<sub>sıcak</sub>/W. Üst sınır COP<sub>max</sub> = T<sub>h</sub>/(T<sub>h</sub> − T<sub>s</sub>); 0 °C dışarıdan 35 °C'ye ısıtmada ≈ 8,8, gerçek cihazlarda tipik olarak 3–4.</li>
+            <li><b>Elektrikli ısıtıcı “%100 verimli”.</b> Elektriği ısıya çevirmede doğrudur; ama aynı elektrikle çalışan bir ısı pompası birkaç kat daha fazla ısı taşıyabilir.</li>
+            <li><b>Güç ile enerji.</b> Güçlü bir motor daha fazla enerji içermez; enerjiyi daha hızlı aktarır.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="em">
     <div class="wrap">
       <div class="section-head">
-        <div class="eyebrow">06 · Elektromanyetik alan</div>
+        <div class="eyebrow">08 · Elektromanyetik alan</div>
         <h2>Alanlar enerji depolar; Poynting vektörü bu enerjinin akışını gösterir</h2>
       </div>
       <div class="grid-2">
@@ -496,8 +742,15 @@
           <h3 style="margin-top:16px">Poynting teoremi</h3>
           <div class="formula">∂u<sub>EM</sub>/∂t + ∇·S = −J·E</div>
           <p class="tiny">
-            J·E &gt; 0 olduğunda alan yüklü maddeye enerji aktarır. Vakumda J=0 ise alan enerjisindeki yerel değişim,
-            Poynting akısının yakınsaması/ıraksamasıyla dengelenir.
+            Burada <b>J</b> akım yoğunluğudur (A/m²), önceki bölümlerdeki enerji akısı J<sub>E</sub> değil.
+            J·E &gt; 0 olduğunda alan yüklü maddeye enerji aktarır (ör. dirençte Joule ısınması, birim hacimde J·E = J²/σ).
+            Vakumda J=0 ise alan enerjisindeki yerel değişim, Poynting akısının yakınsaması/ıraksamasıyla dengelenir.
+          </p>
+          <h3 style="margin-top:16px">Işık momentum da taşır</h3>
+          <div class="formula">p = E/c, &nbsp; P<sub>ışınım</sub> = ⟨S⟩/c (tam soğurmada)</div>
+          <p class="tiny">
+            Örnek: Güneş ışığının Dünya yörüngesindeki ortalama akısı ⟨S⟩ ≈ 1361 W/m²'dir (Güneş sabiti). Bu, E₀ ≈ 1,0 kV/m
+            genliğine ve tam soğuran bir yüzeyde yalnızca ≈ 4,5 µPa ışınım basıncına karşılık gelir.
           </p>
         </div>
         <div class="card">
@@ -530,10 +783,11 @@
   <section id="foton-madde">
     <div class="wrap">
       <div class="section-head">
-        <div class="eyebrow">07 · Foton–madde etkileşmesi</div>
+        <div class="eyebrow">09 · Foton–madde etkileşmesi</div>
         <h2>Fotonun enerjisi değiştikçe maddeyle etkileşme biçimi de değişir</h2>
         <p class="muted">
-          Bir foton için <b>E<sub>γ</sub>=hν=hc/λ</b>. Frekans arttıkça foton enerjisi artar ve dalga boyu kısalır.
+          Bir foton için <b>E<sub>γ</sub>=hν=hc/λ</b>; pratik biçimi E[eV] ≈ 1240 / λ[nm]. Frekans arttıkça foton enerjisi artar ve dalga boyu kısalır.
+          Görünür ışık (yaklaşık 380–750 nm) ≈ 1,65–3,3 eV aralığındadır.
           Ancak etkileşimler arasında evrensel, keskin geçiş enerjileri yoktur: olasılıklar foton enerjisine ek olarak
           malzemenin atom numarasına ve elektron bağlanma enerjilerine bağlıdır.
         </p>
@@ -548,6 +802,7 @@
           </p>
           <div class="formula">K<sub>e</sub> ≈ E<sub>γ</sub> − E<sub>b</sub></div>
           <p class="tiny">
+            Serbest bir elektron fotonu tamamen soğuramaz (enerji ve momentum birlikte korunamaz); geri tepmeyi atom üstlenir.
             Tek bir evrensel eşik yoktur; eşik ilgili atomik kabuğun bağlanma enerjisine veya katılarda iş fonksiyonuna bağlıdır.
             X-ışını bölgesinde, özellikle yüksek Z malzemelerde düşük-orta enerjilerde güçlü olabilir.
           </p>
@@ -587,7 +842,7 @@
             <thead><tr><th>Yaklaşık foton enerjisi</th><th>Öne çıkan süreçler</th></tr></thead>
             <tbody>
               <tr><td>~10⁻⁵–0,1 eV</td><td>Moleküler dönme (mikrodalga–uzak kızılötesi), düşük enerjili titreşimler ve katılarda fonon uyarımları.</td></tr>
-              <tr><td>~0,1–10 eV</td><td>Moleküler titreşimler ve elektronik uyarılmalar; görünür ışık çoğu maddede iyonlaştırıcı değildir.</td></tr>
+              <tr><td>~0,1–10 eV</td><td>Moleküler titreşimler (kızılötesi) ve elektronik uyarılmalar (görünür ışık ≈ 1,65–3,3 eV, morötesi); görünür ışık çoğu maddede iyonlaştırıcı değildir.</td></tr>
               <tr><td>birkaç–onlarca eV ve üzeri</td><td>Bağlanma enerjisi aşılırsa fotoiyonizasyon başlayabilir.</td></tr>
               <tr><td>keV–yüzlerce keV</td><td>Fotoelektrik soğurma, Rayleigh (koherent) saçılması ve Compton birlikte bulunabilir.</td></tr>
               <tr><td>~0,1–birkaç MeV</td><td>Compton çoğu düşük/orta Z ortamda önemli; 1,022 MeV'den sonra çift oluşumu mümkün.</td></tr>
@@ -659,7 +914,7 @@
   <section id="neden">
     <div class="wrap">
       <div class="section-head">
-        <div class="eyebrow">08 · Enerjiyi ne değiştirir?</div>
+        <div class="eyebrow">10 · Enerjiyi ne değiştirir?</div>
         <h2>Sistem sınırını çiz; sonra enerji giriş-çıkış yollarını say</h2>
       </div>
       <div class="grid-3">
@@ -684,8 +939,8 @@
 
 <footer>
   <div class="wrap">
-    Bu sayfa Newton mekaniği, klasik elektromanyetizma ve yerel enerji korunumu çerçevesinde hazırlanmıştır; foton–madde
-    bölümü foton kavramını ve göreli kinematiği kullanır.
+    Bu sayfa Newton mekaniği, klasik elektromanyetizma, temel termodinamik ve yerel enerji korunumu çerçevesinde hazırlanmıştır;
+    göreli enerji ve foton–madde bölümleri foton kavramını ve göreli kinematiği kullanır. Verim ve ölçek tablolarındaki değerler yaklaşık mertebelerdir.
     Simülasyonlar kavramsal eğitim amaçlıdır; sayısal integrasyon nedeniyle çok küçük hesap hataları oluşabilir.
   </div>
 </footer>
@@ -927,6 +1182,9 @@
     const [,K,U,Q,E]=oscSample();
     $('oscK').textContent=num(K)+' J';$('oscU').textContent=num(U)+' J';
     $('oscQ').textContent=num(Q)+' J';$('oscE').textContent=num(E)+' J';
+    const w0=Math.sqrt(k/m),bc=2*Math.sqrt(k*m);
+    $('oscW').textContent=num(w0)+' rad/s';
+    $('oscRegime').textContent=b===0?'sönümsüz':Math.abs(b-bc)<.03?'kritik sönümlü':b<bc?'az sönümlü (salınımlı)':'aşırı sönümlü';
 
     let {c,w,h}=prep($('oscCanvas'));c.clearRect(0,0,w,h);grid(c,w,h,50);
     const wallX=16,half=w<420?18:26,y=h/2+8,eq=w*.54;
@@ -989,6 +1247,51 @@
     text(c,'S yönü',x0-8,ay+4,COL.green,12,'right');
   }
 
+  // 4b) BİRİM ÇEVİRİCİ
+  const fmtSci=(x)=>{
+    if(!isFinite(x)) return '—';
+    if(x===0) return '0';
+    const a=Math.abs(x);
+    return (a>=1e-3&&a<1e6)?sig(x,4):sci(x,3);
+  };
+  function updateConv(){
+    const v=parseFloat(String($('convVal').value).replace(',','.')),J=v*(+$('convUnit').value);
+    const rows=[['J',1],['kWh',3.6e6],['kcal',4184],['eV',1.602176634e-19]];
+    $('convOut').innerHTML=rows.map(([u,f])=>'<div class="kpi"><b>'+(isFinite(J)?fmtSci(J/f):'—')+'</b><span>'+u+'</span></div>').join('');
+  }
+  ['convVal','convUnit'].forEach(id=>$(id).addEventListener('input',updateConv));
+  updateConv();
+
+  // 4c) CARNOT
+  const carnot={last:0};
+  ['th','tc','realFrac'].forEach(id=>$(id).addEventListener('input',()=>{
+    $('thOut').textContent=$('th').value+' °C';
+    $('tcOut').textContent=num(+$('tc').value,0)+' °C';
+    $('realOut').textContent='%'+$('realFrac').value;
+  }));
+  function drawCarnot(){
+    const Th=+$('th').value+273.15,Tc=+$('tc').value+273.15,fr=+$('realFrac').value/100;
+    const etaC=Math.max(0,1-Tc/Th),eta=etaC*fr;
+    $('etaC').textContent='%'+num(etaC*100,1);
+    $('etaReal').textContent='%'+num(eta*100,1);
+    $('workRead').textContent=num(eta*100,1)+' J';
+    $('qcRead').textContent=num(100-eta*100,1)+' J';
+    const {c,w,h}=prep($('carnotCanvas'));c.clearRect(0,0,w,h);
+    const L=14,R=w-14,bw=R-L,y1=46,y2=Math.round(h*.62),bh=Math.min(44,h*.2);
+    text(c,'Sıcak kaynaktan alınan ısı Qh = 100 J',L,y1-10,COL.text,12);
+    c.fillStyle=COL.red;c.fillRect(L,y1,bw,bh);
+    text(c,'Elde edilen iş W',L,y2-10,COL.green,12);
+    text(c,'Soğuk kaynağa atılan ısı Qs',R,y2-10,COL.blue,12,'right');
+    const wW=bw*eta,wC=bw*etaC;
+    c.fillStyle=COL.green;c.fillRect(L,y2,wW,bh);
+    c.fillStyle='rgba(27,141,83,.22)';c.fillRect(L+wW,y2,Math.max(0,wC-wW),bh);
+    c.fillStyle=COL.blue;c.fillRect(L+wC,y2,bw-wC,bh);
+    c.fillStyle='rgba(0,111,168,.35)';c.fillRect(L+wW,y2,Math.max(0,wC-wW),bh);
+    c.strokeStyle=COL.text;c.setLineDash([4,4]);c.beginPath();c.moveTo(L+wC,y2-4);c.lineTo(L+wC,y2+bh+4);c.stroke();c.setLineDash([]);
+    text(c,'Carnot sınırı',Math.min(R-40,Math.max(L+40,L+wC)),y2+bh+16,COL.muted,11,'center');
+    text(c,w<560?'Açık bölge: tersinmezlik yüzünden kaybedilen iş':'Açık bölge: tersinmezlik nedeniyle işe çevrilemeyip soğuk kaynağa giden ek ısı',L,h-8,COL.muted,11);
+  }
+
   // 5) FOTON ENERJİ TARAYICISI
   function fmtE(eV){
     if(eV===0) return '0 eV';
@@ -1037,7 +1340,8 @@
     {el:$('balanceCanvas'),state:bal,draw:drawBalance},
     {el:$('landCanvas'),state:land,draw:drawLand},
     {el:$('oscCanvas').parentElement,state:osc,draw:drawOsc},
-    {el:$('emCanvas'),state:em,draw:drawEM}
+    {el:$('emCanvas'),state:em,draw:drawEM},
+    {el:$('carnotCanvas'),state:carnot,draw:drawCarnot}
   ];
   if('IntersectionObserver' in window){
     const io=new IntersectionObserver(es=>es.forEach(e=>{sims.find(s=>s.el===e.target).off=!e.isIntersecting}));
